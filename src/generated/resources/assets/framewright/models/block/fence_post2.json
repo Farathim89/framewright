@@ -1,0 +1,43 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "framewright:block/frame",
+  "f": "framewright:block/frame"
+ },
+ "elements": [
+  {
+   "from": [
+    6,
+    0,
+    6
+   ],
+   "to": [
+    10,
+    16,
+    10
+   ],
+   "faces": {
+    "down": {
+     "texture": "#f",
+     "cullface": "down"
+    },
+    "up": {
+     "texture": "#f",
+     "cullface": "up"
+    },
+    "north": {
+     "texture": "#f"
+    },
+    "south": {
+     "texture": "#f"
+    },
+    "west": {
+     "texture": "#f"
+    },
+    "east": {
+     "texture": "#f"
+    }
+   }
+  }
+ ]
+}

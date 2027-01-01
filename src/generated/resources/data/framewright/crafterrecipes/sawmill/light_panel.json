@@ -1,0 +1,21 @@
+{
+ "type": "recipe",
+ "crafter": "sawmill_crafting",
+ "inputs": [
+  {
+   "item": "framewright:block",
+   "count": 3
+  },
+  {
+   "item": "minecraft:glass",
+   "count": 2
+  },
+  {
+   "item": "minecraft:glowstone_dust",
+   "count": 1
+  }
+ ],
+ "result": "framewright:light_panel",
+ "count": 6,
+ "intermediate": "minecraft:air"
+}

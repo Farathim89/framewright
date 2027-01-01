@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "framewright:block/safe"
+  },
+  "facing=east": {
+   "model": "framewright:block/safe",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "framewright:block/safe",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "framewright:block/safe",
+   "y": 270
+  }
+ }
+}

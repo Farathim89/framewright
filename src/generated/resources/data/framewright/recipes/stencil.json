@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "XP",
+  "B "
+ ],
+ "key": {
+  "X": {
+   "tag": "forge:ingots/iron"
+  },
+  "P": {
+   "item": "minecraft:paper"
+  },
+  "B": {
+   "item": "framewright:block"
+  }
+ },
+ "result": {
+  "item": "framewright:stencil",
+  "count": 1
+ }
+}

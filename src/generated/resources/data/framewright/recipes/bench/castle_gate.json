@@ -1,0 +1,23 @@
+{
+ "type": "framewright:bench",
+ "group": "doors",
+ "order": 329,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 8
+  },
+  {
+   "ingredient": {
+    "tag": "forge:ingots/iron"
+   },
+   "count": 2
+  }
+ ],
+ "result": {
+  "item": "framewright:castle_gate",
+  "count": 8
+ }
+}

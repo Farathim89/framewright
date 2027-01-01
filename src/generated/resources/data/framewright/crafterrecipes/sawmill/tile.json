@@ -1,0 +1,17 @@
+{
+ "type": "recipe",
+ "crafter": "sawmill_crafting",
+ "inputs": [
+  {
+   "item": "framewright:block",
+   "count": 1
+  },
+  {
+   "item": "minecraft:terracotta",
+   "count": 1
+  }
+ ],
+ "result": "framewright:tile",
+ "count": 4,
+ "intermediate": "minecraft:air"
+}

@@ -1,0 +1,17 @@
+{
+ "type": "framewright:bench",
+ "group": "roofs",
+ "order": 115,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "framewright:ridge_junction",
+  "count": 2
+ }
+}

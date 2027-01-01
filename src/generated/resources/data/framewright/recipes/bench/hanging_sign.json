@@ -1,0 +1,23 @@
+{
+ "type": "framewright:bench",
+ "group": "furniture",
+ "order": 543,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "forge:nuggets/iron"
+   },
+   "count": 2
+  }
+ ],
+ "result": {
+  "item": "framewright:hanging_sign",
+  "count": 3
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "type": "framewright:bench",
+ "group": "doors",
+ "order": 331,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 6
+  },
+  {
+   "ingredient": {
+    "tag": "forge:ingots/iron"
+   },
+   "count": 3
+  }
+ ],
+ "result": {
+  "item": "framewright:sliding_gate",
+  "count": 8
+ }
+}

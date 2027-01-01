@@ -1,0 +1,29 @@
+{
+ "type": "framewright:bench",
+ "group": "lights",
+ "order": 438,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "tag": "forge:ingots/iron"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "tag": "forge:dusts/glowstone"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "framewright:street_light",
+  "count": 6
+ }
+}

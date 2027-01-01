@@ -1,0 +1,35 @@
+{
+ "type": "framewright:bench",
+ "group": "furniture",
+ "order": 555,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 3
+  },
+  {
+   "ingredient": {
+    "tag": "forge:glass"
+   },
+   "count": 3
+  },
+  {
+   "ingredient": {
+    "tag": "forge:dusts/redstone"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "tag": "forge:gems/lapis"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "framewright:daylight_sensor",
+  "count": 1
+ }
+}

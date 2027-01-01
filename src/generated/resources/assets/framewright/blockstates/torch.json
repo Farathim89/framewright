@@ -1,0 +1,40 @@
+{
+ "variants": {
+  "facing=up,style=0": {
+   "model": "framewright:block/torch"
+  },
+  "facing=east,style=0": {
+   "model": "framewright:block/torch_wall"
+  },
+  "facing=south,style=0": {
+   "model": "framewright:block/torch_wall",
+   "y": 90
+  },
+  "facing=west,style=0": {
+   "model": "framewright:block/torch_wall",
+   "y": 180
+  },
+  "facing=north,style=0": {
+   "model": "framewright:block/torch_wall",
+   "y": 270
+  },
+  "facing=up,style=1": {
+   "model": "framewright:block/lantern"
+  },
+  "facing=east,style=1": {
+   "model": "framewright:block/lantern_wall"
+  },
+  "facing=south,style=1": {
+   "model": "framewright:block/lantern_wall",
+   "y": 90
+  },
+  "facing=west,style=1": {
+   "model": "framewright:block/lantern_wall",
+   "y": 180
+  },
+  "facing=north,style=1": {
+   "model": "framewright:block/lantern_wall",
+   "y": 270
+  }
+ }
+}

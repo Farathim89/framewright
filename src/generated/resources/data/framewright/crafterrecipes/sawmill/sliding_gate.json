@@ -1,0 +1,17 @@
+{
+ "type": "recipe",
+ "crafter": "sawmill_crafting",
+ "inputs": [
+  {
+   "item": "framewright:block",
+   "count": 6
+  },
+  {
+   "item": "minecraft:iron_ingot",
+   "count": 3
+  }
+ ],
+ "result": "framewright:sliding_gate",
+ "count": 8,
+ "intermediate": "minecraft:air"
+}

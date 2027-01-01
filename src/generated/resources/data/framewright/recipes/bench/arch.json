@@ -1,0 +1,17 @@
+{
+ "type": "framewright:bench",
+ "group": "basics",
+ "order": 4,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "framewright:arch",
+  "count": 1
+ }
+}

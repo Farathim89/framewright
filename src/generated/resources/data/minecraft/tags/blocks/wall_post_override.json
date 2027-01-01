@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  "framewright:street_light",
+  "framewright:bright_street_light",
+  "framewright:brightest_street_light",
+  "framewright:lantern"
+ ]
+}

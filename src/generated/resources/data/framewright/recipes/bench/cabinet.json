@@ -1,0 +1,23 @@
+{
+ "type": "framewright:bench",
+ "group": "furniture",
+ "order": 547,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 8
+  },
+  {
+   "ingredient": {
+    "tag": "forge:chests/wooden"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "framewright:cabinet",
+  "count": 1
+ }
+}

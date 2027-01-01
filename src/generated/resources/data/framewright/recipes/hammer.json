@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "XX ",
+  " YX",
+  " Y "
+ ],
+ "key": {
+  "X": {
+   "tag": "forge:ingots/iron"
+  },
+  "Y": {
+   "item": "framewright:block"
+  }
+ },
+ "result": {
+  "item": "framewright:hammer",
+  "count": 1
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "type": "framewright:bench",
+ "group": "lights",
+ "order": 433,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "forge:nuggets/iron"
+   },
+   "count": 3
+  },
+  {
+   "ingredient": {
+    "tag": "forge:glass"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "forge:dusts/glowstone"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "framewright:hanging_light",
+  "count": 4
+ }
+}

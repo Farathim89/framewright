@@ -1,0 +1,17 @@
+{
+ "type": "recipe",
+ "crafter": "sawmill_crafting",
+ "inputs": [
+  {
+   "item": "framewright:block",
+   "count": 8
+  },
+  {
+   "item": "minecraft:glass",
+   "count": 1
+  }
+ ],
+ "result": "framewright:window",
+ "count": 8,
+ "intermediate": "minecraft:air"
+}

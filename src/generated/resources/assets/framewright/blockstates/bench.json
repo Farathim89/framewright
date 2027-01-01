@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "framewright:block/bench"
+  },
+  "facing=east": {
+   "model": "framewright:block/bench",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "framewright:block/bench",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "framewright:block/bench",
+   "y": 270
+  }
+ }
+}

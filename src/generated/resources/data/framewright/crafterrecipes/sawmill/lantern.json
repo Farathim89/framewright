@@ -1,0 +1,25 @@
+{
+ "type": "recipe",
+ "crafter": "sawmill_crafting",
+ "inputs": [
+  {
+   "item": "framewright:block",
+   "count": 2
+  },
+  {
+   "item": "minecraft:iron_nugget",
+   "count": 4
+  },
+  {
+   "item": "minecraft:glass",
+   "count": 2
+  },
+  {
+   "item": "minecraft:torch",
+   "count": 1
+  }
+ ],
+ "result": "framewright:lantern",
+ "count": 4,
+ "intermediate": "minecraft:air"
+}

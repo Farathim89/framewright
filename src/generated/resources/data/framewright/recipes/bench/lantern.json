@@ -1,0 +1,35 @@
+{
+ "type": "framewright:bench",
+ "group": "lights",
+ "order": 432,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "tag": "forge:nuggets/iron"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "tag": "forge:glass"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:torch"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "framewright:lantern",
+  "count": 4
+ }
+}

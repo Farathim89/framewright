@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/lever",
+ "textures": {
+  "particle": "framewright:block/frame",
+  "base": "framewright:block/frame",
+  "lever": "minecraft:block/lever"
+ }
+}

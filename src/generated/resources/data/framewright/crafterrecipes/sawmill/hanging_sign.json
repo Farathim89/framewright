@@ -1,0 +1,17 @@
+{
+ "type": "recipe",
+ "crafter": "sawmill_crafting",
+ "inputs": [
+  {
+   "item": "framewright:block",
+   "count": 1
+  },
+  {
+   "item": "minecraft:iron_nugget",
+   "count": 2
+  }
+ ],
+ "result": "framewright:hanging_sign",
+ "count": 3,
+ "intermediate": "minecraft:air"
+}

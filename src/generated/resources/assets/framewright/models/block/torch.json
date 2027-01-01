@@ -1,0 +1,111 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "framewright:block/frame",
+  "f": "framewright:block/frame",
+  "h": "framewright:block/part/flame"
+ },
+ "elements": [
+  {
+   "from": [
+    7,
+    0,
+    7
+   ],
+   "to": [
+    9,
+    8,
+    9
+   ],
+   "faces": {
+    "down": {
+     "texture": "#f",
+     "cullface": "down"
+    },
+    "up": {
+     "texture": "#f"
+    },
+    "north": {
+     "texture": "#f"
+    },
+    "south": {
+     "texture": "#f"
+    },
+    "west": {
+     "texture": "#f"
+    },
+    "east": {
+     "texture": "#f"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    8,
+    7
+   ],
+   "to": [
+    9,
+    10,
+    9
+   ],
+   "faces": {
+    "down": {
+     "texture": "#h",
+     "uv": [
+      7,
+      0,
+      9,
+      2
+     ]
+    },
+    "up": {
+     "texture": "#h",
+     "uv": [
+      7,
+      0,
+      9,
+      2
+     ]
+    },
+    "north": {
+     "texture": "#h",
+     "uv": [
+      7,
+      0,
+      9,
+      2
+     ]
+    },
+    "south": {
+     "texture": "#h",
+     "uv": [
+      7,
+      0,
+      9,
+      2
+     ]
+    },
+    "west": {
+     "texture": "#h",
+     "uv": [
+      7,
+      0,
+      9,
+      2
+     ]
+    },
+    "east": {
+     "texture": "#h",
+     "uv": [
+      7,
+      0,
+      9,
+      2
+     ]
+    }
+   }
+  }
+ ]
+}

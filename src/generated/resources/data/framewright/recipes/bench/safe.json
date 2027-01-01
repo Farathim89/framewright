@@ -1,0 +1,29 @@
+{
+ "type": "framewright:bench",
+ "group": "furniture",
+ "order": 550,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 7
+  },
+  {
+   "ingredient": {
+    "tag": "forge:storage_blocks/iron"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "forge:dusts/redstone"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "framewright:safe",
+  "count": 1
+ }
+}

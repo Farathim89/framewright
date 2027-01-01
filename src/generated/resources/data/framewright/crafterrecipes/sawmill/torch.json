@@ -1,0 +1,17 @@
+{
+ "type": "recipe",
+ "crafter": "sawmill_crafting",
+ "inputs": [
+  {
+   "item": "framewright:block",
+   "count": 1
+  },
+  {
+   "item": "minecraft:coal",
+   "count": 1
+  }
+ ],
+ "result": "framewright:torch",
+ "count": 8,
+ "intermediate": "minecraft:air"
+}

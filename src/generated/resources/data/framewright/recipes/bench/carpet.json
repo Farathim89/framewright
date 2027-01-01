@@ -1,0 +1,23 @@
+{
+ "type": "framewright:bench",
+ "group": "basics",
+ "order": 8,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "minecraft:wool"
+   },
+   "count": 2
+  }
+ ],
+ "result": {
+  "item": "framewright:carpet",
+  "count": 6
+ }
+}

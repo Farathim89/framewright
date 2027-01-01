@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "inverted=false": {
+   "model": "framewright:block/daylight_sensor"
+  },
+  "inverted=true": {
+   "model": "framewright:block/daylight_sensor_inverted"
+  }
+ }
+}

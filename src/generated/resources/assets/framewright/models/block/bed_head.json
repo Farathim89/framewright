@@ -1,0 +1,184 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "framewright:block/frame",
+  "f": "framewright:block/frame",
+  "w": "minecraft:block/white_wool"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    14,
+    2
+   ],
+   "faces": {
+    "down": {
+     "texture": "#f",
+     "cullface": "down"
+    },
+    "up": {
+     "texture": "#f"
+    },
+    "north": {
+     "texture": "#f",
+     "cullface": "north"
+    },
+    "south": {
+     "texture": "#f"
+    },
+    "west": {
+     "texture": "#f",
+     "cullface": "west"
+    },
+    "east": {
+     "texture": "#f",
+     "cullface": "east"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    2,
+    2
+   ],
+   "to": [
+    16,
+    5,
+    16
+   ],
+   "faces": {
+    "down": {
+     "texture": "#f"
+    },
+    "up": {
+     "texture": "#f"
+    },
+    "north": {
+     "texture": "#f"
+    },
+    "south": {
+     "texture": "#f",
+     "cullface": "south"
+    },
+    "west": {
+     "texture": "#f",
+     "cullface": "west"
+    },
+    "east": {
+     "texture": "#f",
+     "cullface": "east"
+    }
+   }
+  },
+  {
+   "from": [
+    0.5,
+    5,
+    2
+   ],
+   "to": [
+    15.5,
+    8.5,
+    9
+   ],
+   "faces": {
+    "down": {
+     "texture": "#w"
+    },
+    "up": {
+     "texture": "#w"
+    },
+    "north": {
+     "texture": "#w"
+    },
+    "south": {
+     "texture": "#w"
+    },
+    "west": {
+     "texture": "#w"
+    },
+    "east": {
+     "texture": "#w"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    8.5,
+    3
+   ],
+   "to": [
+    13,
+    10,
+    8
+   ],
+   "faces": {
+    "down": {
+     "texture": "#w"
+    },
+    "up": {
+     "texture": "#w"
+    },
+    "north": {
+     "texture": "#w"
+    },
+    "south": {
+     "texture": "#w"
+    },
+    "west": {
+     "texture": "#w"
+    },
+    "east": {
+     "texture": "#w"
+    }
+   }
+  },
+  {
+   "from": [
+    0.3,
+    4.5,
+    9
+   ],
+   "to": [
+    15.7,
+    9,
+    16
+   ],
+   "faces": {
+    "down": {
+     "texture": "#w",
+     "tintindex": 7
+    },
+    "up": {
+     "texture": "#w",
+     "tintindex": 7
+    },
+    "north": {
+     "texture": "#w",
+     "tintindex": 7
+    },
+    "south": {
+     "texture": "#w",
+     "cullface": "south",
+     "tintindex": 7
+    },
+    "west": {
+     "texture": "#w",
+     "tintindex": 7
+    },
+    "east": {
+     "texture": "#w",
+     "tintindex": 7
+    }
+   }
+  }
+ ]
+}

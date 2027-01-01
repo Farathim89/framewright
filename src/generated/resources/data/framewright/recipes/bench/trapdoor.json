@@ -1,0 +1,17 @@
+{
+ "type": "framewright:bench",
+ "group": "doors",
+ "order": 327,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 2
+  }
+ ],
+ "result": {
+  "item": "framewright:trapdoor",
+  "count": 1
+ }
+}

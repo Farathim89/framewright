@@ -1,0 +1,17 @@
+{
+ "type": "framewright:bench",
+ "group": "furniture",
+ "order": 551,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "framewright:flower_pot",
+  "count": 1
+ }
+}

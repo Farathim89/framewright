@@ -1,0 +1,17 @@
+{
+ "type": "recipe",
+ "crafter": "sawmill_crafting",
+ "inputs": [
+  {
+   "item": "framewright:block",
+   "count": 1
+  },
+  {
+   "item": "minecraft:iron_nugget",
+   "count": 2
+  }
+ ],
+ "result": "framewright:chain",
+ "count": 6,
+ "intermediate": "minecraft:air"
+}

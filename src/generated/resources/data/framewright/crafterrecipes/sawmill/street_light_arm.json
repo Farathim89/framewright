@@ -1,0 +1,21 @@
+{
+ "type": "recipe",
+ "crafter": "sawmill_crafting",
+ "inputs": [
+  {
+   "item": "framewright:block",
+   "count": 2
+  },
+  {
+   "item": "minecraft:iron_ingot",
+   "count": 1
+  },
+  {
+   "item": "minecraft:glowstone_dust",
+   "count": 1
+  }
+ ],
+ "result": "framewright:street_light_arm",
+ "count": 2,
+ "intermediate": "minecraft:air"
+}

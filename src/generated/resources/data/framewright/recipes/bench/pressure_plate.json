@@ -1,0 +1,17 @@
+{
+ "type": "framewright:bench",
+ "group": "furniture",
+ "order": 554,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 2
+  }
+ ],
+ "result": {
+  "item": "framewright:pressure_plate",
+  "count": 1
+ }
+}

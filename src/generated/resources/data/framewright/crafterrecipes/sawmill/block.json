@@ -1,0 +1,16 @@
+{
+ "type": "recipe",
+ "crafter": "sawmill_crafting",
+ "inputs": [
+  {
+   "item": "minecraft:stick",
+   "count": 8
+  },
+  {
+   "item": "minecraft:oak_planks"
+  }
+ ],
+ "result": "framewright:block",
+ "count": 5,
+ "intermediate": "minecraft:air"
+}

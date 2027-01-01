@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "XXX",
+  "XYX",
+  "XXX"
+ ],
+ "key": {
+  "X": {
+   "tag": "forge:rods/wooden"
+  },
+  "Y": {
+   "tag": "minecraft:planks"
+  }
+ },
+ "result": {
+  "item": "framewright:block",
+  "count": 5
+ }
+}

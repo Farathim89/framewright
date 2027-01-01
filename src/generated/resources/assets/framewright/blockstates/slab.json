@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "framewright:block/slab1"
+  },
+  "type=top": {
+   "model": "framewright:block/slab2"
+  },
+  "type=double": {
+   "model": "framewright:block/block"
+  }
+ }
+}

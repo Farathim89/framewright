@@ -1,0 +1,23 @@
+{
+ "type": "framewright:bench",
+ "group": "lights",
+ "order": 437,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "minecraft:coals"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "framewright:torch",
+  "count": 8
+ }
+}

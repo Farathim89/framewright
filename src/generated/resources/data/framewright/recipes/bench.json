@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "BBB",
+  "PIP",
+  "P P"
+ ],
+ "key": {
+  "B": {
+   "item": "framewright:block"
+  },
+  "I": {
+   "tag": "forge:ingots/iron"
+  },
+  "P": {
+   "tag": "minecraft:planks"
+  }
+ },
+ "result": {
+  "item": "framewright:bench",
+  "count": 1
+ }
+}

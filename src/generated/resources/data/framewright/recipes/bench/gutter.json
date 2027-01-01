@@ -1,0 +1,17 @@
+{
+ "type": "framewright:bench",
+ "group": "roofs",
+ "order": 119,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "framewright:gutter",
+  "count": 1
+ }
+}

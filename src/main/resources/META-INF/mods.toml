@@ -1,0 +1,32 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="framewright"
+version="1.0.0"
+displayName="Framewright"
+authors="Farathim"
+credits="Inspired by Carpenter's Blocks"
+description='''Slopes, roofs, windows, garage doors, castle gates, furniture, scaffolds and more that take the look of any other block. Free and open: use it, change it, share it.'''
+
+[[dependencies.framewright]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.framewright]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1]"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.framewright]]
+modId="structurize"
+mandatory=false
+versionRange="[1.20.1-1.0.825,)"
+ordering="AFTER"
+side="BOTH"

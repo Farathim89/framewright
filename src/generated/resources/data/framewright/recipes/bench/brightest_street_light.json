@@ -1,0 +1,23 @@
+{
+ "type": "framewright:bench",
+ "group": "lights",
+ "order": 440,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:bright_street_light"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:glowstone"
+   },
+   "count": 3
+  }
+ ],
+ "result": {
+  "item": "framewright:brightest_street_light",
+  "count": 1
+ }
+}

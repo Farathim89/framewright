@@ -1,0 +1,29 @@
+{
+ "type": "framewright:bench",
+ "group": "lights",
+ "order": 434,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "tag": "forge:glass"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "tag": "forge:dusts/glowstone"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "framewright:corner_light",
+  "count": 6
+ }
+}

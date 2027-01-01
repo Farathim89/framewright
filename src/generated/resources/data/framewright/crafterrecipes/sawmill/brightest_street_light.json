@@ -1,0 +1,17 @@
+{
+ "type": "recipe",
+ "crafter": "sawmill_crafting",
+ "inputs": [
+  {
+   "item": "framewright:bright_street_light",
+   "count": 1
+  },
+  {
+   "item": "minecraft:glowstone",
+   "count": 3
+  }
+ ],
+ "result": "framewright:brightest_street_light",
+ "count": 1,
+ "intermediate": "minecraft:air"
+}

@@ -1,0 +1,17 @@
+{
+ "type": "framewright:bench",
+ "group": "roofs",
+ "order": 113,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "framewright:outer_corner_slope",
+  "count": 2
+ }
+}

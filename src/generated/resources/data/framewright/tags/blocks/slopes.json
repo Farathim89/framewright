@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  "framewright:slope",
+  "framewright:inner_corner_slope",
+  "framewright:outer_corner_slope",
+  "framewright:ridge",
+  "framewright:ridge_junction",
+  "framewright:flat_slope",
+  "framewright:steep_slope",
+  "framewright:half_slope"
+ ]
+}

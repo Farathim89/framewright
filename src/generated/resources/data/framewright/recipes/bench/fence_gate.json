@@ -1,0 +1,17 @@
+{
+ "type": "framewright:bench",
+ "group": "walls",
+ "order": 222,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 2
+  }
+ ],
+ "result": {
+  "item": "framewright:fence_gate",
+  "count": 1
+ }
+}

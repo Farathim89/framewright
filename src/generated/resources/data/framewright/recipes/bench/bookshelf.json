@@ -1,0 +1,23 @@
+{
+ "type": "framewright:bench",
+ "group": "furniture",
+ "order": 548,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 6
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:book"
+   },
+   "count": 3
+  }
+ ],
+ "result": {
+  "item": "framewright:bookshelf",
+  "count": 1
+ }
+}

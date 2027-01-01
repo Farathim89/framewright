@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/inner_stairs",
+ "textures": {
+  "bottom": "framewright:block/frame",
+  "top": "framewright:block/frame",
+  "side": "framewright:block/frame"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "recipe",
+ "crafter": "sawmill_crafting",
+ "inputs": [
+  {
+   "item": "framewright:block",
+   "count": 5
+  },
+  {
+   "item": "minecraft:iron_ingot",
+   "count": 4
+  }
+ ],
+ "result": "framewright:portcullis",
+ "count": 8,
+ "intermediate": "minecraft:air"
+}

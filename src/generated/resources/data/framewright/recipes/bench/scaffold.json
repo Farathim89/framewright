@@ -1,0 +1,23 @@
+{
+ "type": "framewright:bench",
+ "group": "basics",
+ "order": 9,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 5
+  },
+  {
+   "ingredient": {
+    "tag": "forge:string"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "framewright:scaffold",
+  "count": 6
+ }
+}

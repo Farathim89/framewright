@@ -1,0 +1,30 @@
+{
+ "variants": {
+  "facing=up": {
+   "model": "framewright:block/tile"
+  },
+  "facing=down": {
+   "model": "framewright:block/tile",
+   "x": 180
+  },
+  "facing=north": {
+   "model": "framewright:block/tile",
+   "x": 90
+  },
+  "facing=east": {
+   "model": "framewright:block/tile",
+   "x": 90,
+   "y": 90
+  },
+  "facing=south": {
+   "model": "framewright:block/tile",
+   "x": 90,
+   "y": 180
+  },
+  "facing=west": {
+   "model": "framewright:block/tile",
+   "x": 90,
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "framewright:bench",
+ "group": "doors",
+ "order": 328,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "framewright:garage_door",
+  "count": 1
+ }
+}

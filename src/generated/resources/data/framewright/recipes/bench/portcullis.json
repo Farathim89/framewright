@@ -1,0 +1,23 @@
+{
+ "type": "framewright:bench",
+ "group": "doors",
+ "order": 330,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 5
+  },
+  {
+   "ingredient": {
+    "tag": "forge:ingots/iron"
+   },
+   "count": 4
+  }
+ ],
+ "result": {
+  "item": "framewright:portcullis",
+  "count": 8
+ }
+}

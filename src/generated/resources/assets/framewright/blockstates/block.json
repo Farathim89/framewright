@@ -1,0 +1,25 @@
+{
+ "variants": {
+  "shape=0": {
+   "model": "framewright:block/block"
+  },
+  "shape=1": {
+   "model": "framewright:block/slab1"
+  },
+  "shape=2": {
+   "model": "framewright:block/slab2"
+  },
+  "shape=3": {
+   "model": "framewright:block/slab3"
+  },
+  "shape=4": {
+   "model": "framewright:block/slab4"
+  },
+  "shape=5": {
+   "model": "framewright:block/slab5"
+  },
+  "shape=6": {
+   "model": "framewright:block/slab6"
+  }
+ }
+}

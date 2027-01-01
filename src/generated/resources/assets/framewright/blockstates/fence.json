@@ -1,0 +1,157 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "style": "0"
+   },
+   "apply": {
+    "model": "framewright:block/fence_post0"
+   }
+  },
+  {
+   "when": {
+    "style": "1"
+   },
+   "apply": {
+    "model": "framewright:block/fence_post1"
+   }
+  },
+  {
+   "when": {
+    "style": "2"
+   },
+   "apply": {
+    "model": "framewright:block/fence_post2"
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+    "north": "true"
+   },
+   "apply": {
+    "model": "framewright:block/fence_side0",
+    "uvlock": true
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+    "east": "true"
+   },
+   "apply": {
+    "model": "framewright:block/fence_side0",
+    "uvlock": true,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+    "south": "true"
+   },
+   "apply": {
+    "model": "framewright:block/fence_side0",
+    "uvlock": true,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+    "west": "true"
+   },
+   "apply": {
+    "model": "framewright:block/fence_side0",
+    "uvlock": true,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "north": "true"
+   },
+   "apply": {
+    "model": "framewright:block/fence_side1",
+    "uvlock": true
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "east": "true"
+   },
+   "apply": {
+    "model": "framewright:block/fence_side1",
+    "uvlock": true,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "south": "true"
+   },
+   "apply": {
+    "model": "framewright:block/fence_side1",
+    "uvlock": true,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "west": "true"
+   },
+   "apply": {
+    "model": "framewright:block/fence_side1",
+    "uvlock": true,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "north": "true"
+   },
+   "apply": {
+    "model": "framewright:block/fence_side2",
+    "uvlock": true
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "east": "true"
+   },
+   "apply": {
+    "model": "framewright:block/fence_side2",
+    "uvlock": true,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "south": "true"
+   },
+   "apply": {
+    "model": "framewright:block/fence_side2",
+    "uvlock": true,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "west": "true"
+   },
+   "apply": {
+    "model": "framewright:block/fence_side2",
+    "uvlock": true,
+    "y": 270
+   }
+  }
+ ]
+}

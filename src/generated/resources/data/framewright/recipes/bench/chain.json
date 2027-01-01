@@ -1,0 +1,23 @@
+{
+ "type": "framewright:bench",
+ "group": "walls",
+ "order": 224,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "forge:nuggets/iron"
+   },
+   "count": 2
+  }
+ ],
+ "result": {
+  "item": "framewright:chain",
+  "count": 6
+ }
+}
