@@ -31,8 +31,8 @@ public class StoreEntity extends CoverEntity implements MenuProvider {
 
     public StoreEntity(BlockPos pos, BlockState state) {
         super(Framewright.STORE_ENTITY.get(), pos, state);
-        shelf = state.getBlock() instanceof Furniture.Shelf;
-        items = new SimpleContainer(shelf ? 6 : 27) {
+        shelf = state.getBlock() instanceof Furniture.Store store && store.shows();
+        items = new SimpleContainer(state.getBlock() instanceof Furniture.Store store ? store.size() : 27) {
             @Override
             public int getMaxStackSize() {
                 return shelf ? 1 : super.getMaxStackSize();
@@ -44,7 +44,7 @@ public class StoreEntity extends CoverEntity implements MenuProvider {
                 if (level != null && !loading) {
                     StoreEntity.this.setChanged();
                     level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
-                    if (shelf) { // everyone can see what stands on it
+                    if (shelf || changedOnTop()) { // everyone can see what stands on it
                         level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
                     }
                 }
@@ -56,6 +56,47 @@ public class StoreEntity extends CoverEntity implements MenuProvider {
             }
         };
         handler = LazyOptional.of(() -> new InvWrapper(items));
+    }
+
+    /** What a barrel has most of, or nothing, and how full it is, from 0 to 8. */
+    private ItemStack top = ItemStack.EMPTY;
+    private int full;
+
+    public ItemStack top() {
+        return top;
+    }
+
+    public int full() {
+        return full;
+    }
+
+    /** Looks what lies on top now. True if that is something else than before, so that hoppers do not send news all the time. */
+    private boolean changedOnTop() {
+        if (!(getBlockState().getBlock() instanceof Market.Barrel)) {
+            return false;
+        }
+        java.util.Map<net.minecraft.world.item.Item, Integer> sum = new java.util.LinkedHashMap<>();
+        double used = 0;
+        for (int i = 0; i < items.getContainerSize(); i++) {
+            ItemStack one = items.getItem(i);
+            if (!one.isEmpty()) {
+                sum.merge(one.getItem(), one.getCount(), Integer::sum);
+                used += (double) one.getCount() / one.getMaxStackSize();
+            }
+        }
+        net.minecraft.world.item.Item most = sum.entrySet().stream().max(java.util.Map.Entry.comparingByValue()).map(java.util.Map.Entry::getKey).orElse(null);
+        int level = used == 0 ? 0 : Math.max(1, (int) Math.round(used * 8 / items.getContainerSize()));
+        if (most == (top.isEmpty() ? null : top.getItem()) && level == full) {
+            return false;
+        }
+        top = ItemStack.EMPTY;
+        for (int i = 0; i < items.getContainerSize() && top.isEmpty(); i++) {
+            if (most != null && items.getItem(i).is(most)) {
+                top = items.getItem(i).copyWithCount(1);
+            }
+        }
+        full = level;
+        return true;
     }
 
     public SimpleContainer items() {
@@ -88,6 +129,7 @@ public class StoreEntity extends CoverEntity implements MenuProvider {
             items.setItem(i, list.get(i));
         }
         loading = false;
+        changedOnTop();
     }
 
     @Override
@@ -107,6 +149,9 @@ public class StoreEntity extends CoverEntity implements MenuProvider {
         CompoundTag tag = super.getUpdateTag();
         if (shelf) {
             writeItems(tag);
+        } else if (getBlockState().getBlock() instanceof Market.Barrel) { // only what one sees, not all that is in it
+            tag.put("top", top.save(new CompoundTag()));
+            tag.putInt("full", full);
         }
         return tag;
     }
@@ -116,6 +161,9 @@ public class StoreEntity extends CoverEntity implements MenuProvider {
         super.readUpdate(tag);
         if (shelf) {
             readItems(tag);
+        } else {
+            top = ItemStack.of(tag.getCompound("top"));
+            full = tag.getInt("full");
         }
     }
 

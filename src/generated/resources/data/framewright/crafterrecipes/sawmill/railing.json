@@ -1,0 +1,17 @@
+{
+ "type": "recipe",
+ "crafter": "sawmill_crafting",
+ "inputs": [
+  {
+   "item": "framewright:block",
+   "count": 2
+  },
+  {
+   "item": "minecraft:string",
+   "count": 1
+  }
+ ],
+ "result": "framewright:railing",
+ "count": 8,
+ "intermediate": "minecraft:air"
+}

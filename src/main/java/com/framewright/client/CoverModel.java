@@ -44,6 +44,7 @@ final class CoverModel extends BakedModelWrapper<BakedModel> {
     /** Our tint numbers start here: TINT + ((own + 1) * 2 + (dyed ? 1 : 0)) * 8 + source. */
     static final int TINT = 1000;
     static final int GRASS = 400;
+    static final int SEA = 402;
     /** A bulb that is on shows its dye much brighter than a surface does. */
     static final int BULB = 401;
     /** Sources of a tint: 0 the main cover, 1 to 6 a side with its own, 7 the plant or glass put in. */
@@ -63,7 +64,8 @@ final class CoverModel extends BakedModelWrapper<BakedModel> {
     private static final String[] OVERLAY_TOPS = {null, "minecraft:block/grass_block_top", "minecraft:block/snow", "minecraft:block/hay_block_top", "minecraft:block/mycelium_top"};
     static final String[] CHISEL = {null, "bricks", "small_bricks", "planks", "boards", "panel", "tiles", "herringbone", "fluted", "diamond", "studs", "cracked", "knot"};
     static final String[] TILES = {null, "checker", "star", "cross", "fish_scale", "waves", "stripes", "dots", "grid", "leaves", "weave", "quilt", "flower", "greek"};
-    private static final String[] PARTS = {null, "part/glass", "part/lattice", "minecraft:block/iron_block", "part/lamp_on", "part/lamp_off", "part/books", "part/wax", "part/fire"};
+    private static final String[] PARTS = {null, "part/glass", "part/lattice", "minecraft:block/iron_block", "part/lamp_on", "part/lamp_off", "part/books", "part/wax", "minecraft:block/campfire_fire", "part/candle", "part/embers", "part/net", "part/cloth",
+        "part/cloth", "part/brass", "minecraft:block/water_still", "minecraft:block/water_flow", "part/leaf", "part/leaf", "part/roses", "minecraft:block/dirt", "part/ink"};
     /** Bulbs without a colour of their own, for dye. */
     private static final String[] DYED_BULBS = {"part/lamp_dyed_on", "part/lamp_dyed_off"};
 
@@ -82,7 +84,7 @@ final class CoverModel extends BakedModelWrapper<BakedModel> {
         CACHE.clear();
     }
 
-    private static TextureAtlasSprite sprite(String name) {
+    static TextureAtlasSprite sprite(String name) {
         ResourceLocation id = name.contains(":") ? new ResourceLocation(name) : new ResourceLocation(Framewright.ID, "block/" + name);
         return Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS).apply(id);
     }
@@ -180,7 +182,7 @@ final class CoverModel extends BakedModelWrapper<BakedModel> {
         if (look.overlay() > 0) {
             sets.add(ChunkRenderTypeSet.of(OVER));
         }
-        if (look.design() > 0) {
+        if (look.design() > 0 || state.getBlock() instanceof com.framewright.Park.Fountain) {
             sets.add(ChunkRenderTypeSet.of(SHADE));
         }
         return ChunkRenderTypeSet.union(sets);
@@ -224,7 +226,7 @@ final class CoverModel extends BakedModelWrapper<BakedModel> {
             List<BakedQuad> out = new ArrayList<>();
             for (Face face : faces) {
                 if (side == null) { // items have no neighbours to hide behind
-                    out.add(textured(face, facing(face.points()), sprite(face.tex() == Shaped.FRAME ? "frame" : PARTS[face.tex()]), null, -1, true));
+                    out.add(textured(face, facing(face.points()), sprite(face.tex() == Shaped.FRAME ? "frame" : Shaped.wet(face.tex()) ? "part/water" : PARTS[face.tex()]), null, -1, true));
                 }
             }
             return out;
@@ -259,21 +261,39 @@ final class CoverModel extends BakedModelWrapper<BakedModel> {
         if (shape != null) {
             // dye goes to the bulb of a lamp; its frame is only dyed where one side was done by itself
             boolean lamp = shape.stream().anyMatch(CoverModel::bulb);
+            // and to the cloth of flags and sails. A flag keeps its own pole, whatever its cloth looks like
+            boolean cloth = state.getBlock() instanceof Shaped shaped && shaped.hasCloth();
+            boolean wears = cloth && ((Shaped) state.getBlock()).clothWears();
             for (Face face : shape) {
                 if (face.cull() == side) {
-                    if (face.tex() == Shaped.FRAME) {
+                    if (cloth && (face.tex() == Shaped.FRAME && wears || face.tex() == Shaped.CLOTH && !wears)) {
+                        if (layer == null || layer == OWN) {
+                            out.add(textured(face, facing(face.points()), sprite(face.tex() == Shaped.FRAME ? "frame" : "part/cloth"), null, tint(-1, face.tex() == Shaped.CLOTH, 0), true));
+                        }
+                    } else if (Shaped.wet(face.tex())) {
+                        if (layer == null || layer == SHADE) {
+                            out.add(textured(face, facing(face.points()), sprite(PARTS[face.tex()]), null, tint(SEA, false, 0), false));
+                        }
+                    } else if (face.tex() == Shaped.CLOTH || face.tex() == Shaped.LEAF) {
+                        surface(out, face, look, layer, true, true, null, around);
+                    } else if (cloth && face.tex() == Shaped.FRAME) {
+                        surface(out, face, look, layer, true, look.side(facing(face.points())).dye() >= 0, null, around);
+                    } else if (face.tex() == Shaped.FRAME) {
                         surface(out, face, look, layer, true, !lamp || look.side(facing(face.points())).dye() >= 0, null, around);
                     } else if ((face.tex() == Shaped.GLASS || face.tex() == Shaped.LATTICE) && look.insert() != null) {
                         covered(out, face, facing(face.points()), look.insert(), INSERT, false, layer, true, ModelData.EMPTY);
                     } else if (bulb(face) && look.dye() >= 0) {
                         if (layer == null || layer == OWN) {
                             boolean on = face.tex() != Shaped.DARK;
-                            out.add(textured(face, facing(face.points()), sprite(DYED_BULBS[on ? 0 : 1]), null, tint(on ? BULB : -1, true, 0), !on));
+                            out.add(textured(face, facing(face.points()), sprite(face.tex() == Shaped.FIRE ? "part/fire_dyed" : face.tex() == Shaped.CANDLE ? "part/candle_dyed" : DYED_BULBS[on ? 0 : 1]), null, tint(on ? BULB : -1, true, 0), !on));
                         }
                     } else if (layer == null || layer == OWN) {
-                        out.add(textured(face, facing(face.points()), sprite(PARTS[face.tex()]), null, -1, face.tex() != Shaped.LIGHT && face.tex() != Shaped.FIRE));
+                        out.add(textured(face, facing(face.points()), sprite(PARTS[face.tex()]), null, -1, face.tex() != Shaped.LIGHT && (face.tex() < Shaped.FIRE || face.tex() >= Shaped.NET)));
                     }
                 }
+            }
+            if (look.insert() != null && side == null && state.getBlock() instanceof com.framewright.Park.Planter) {
+                plant(out, look.insert(), layer, 0.9F, com.framewright.Park.Planter.soil(state) / 16F);
             }
             return out;
         }
@@ -290,13 +310,13 @@ final class CoverModel extends BakedModelWrapper<BakedModel> {
             }
         }
         if (look.insert() != null && side == null && state.getBlock() instanceof Blocks.Pot) {
-            plant(out, look.insert(), layer);
+            plant(out, look.insert(), layer, 0.75F, 0.25F);
         }
         return out;
     }
 
     private static boolean bulb(Face face) {
-        return face.tex() == Shaped.LIGHT || face.tex() == Shaped.DARK || face.tex() == Shaped.FIRE;
+        return face.tex() == Shaped.LIGHT || face.tex() == Shaped.DARK || Shaped.flame(face.tex());
     }
 
     private static Face face(BakedQuad quad) {
@@ -318,7 +338,7 @@ final class CoverModel extends BakedModelWrapper<BakedModel> {
                 if (bare != null && look.dyeOn(way) < 0) {
                     out.add(bare);
                 } else {
-                    out.add(textured(face, way, sprite("frame"), null, tint(-1, dyed, source), shade));
+                    out.add(textured(face, way, sprite(face.tex() == Shaped.CLOTH ? "part/cloth" : face.tex() == Shaped.LEAF ? "part/leaf" : "frame"), null, tint(-1, dyed, source), shade));
                 }
             }
         } else {
@@ -540,6 +560,7 @@ final class CoverModel extends BakedModelWrapper<BakedModel> {
                 v = null;
             }
         }
+        double[] all = Shaped.flame(face.tex()) ? around(face, way) : null;
         boolean moved = face.at() != face.points();
         Vec3[] points = face.at();
         int[] out = new int[STRIDE * 4];
@@ -547,8 +568,8 @@ final class CoverModel extends BakedModelWrapper<BakedModel> {
         for (int i = 0; i < 4; i++) {
             Vec3 p = points[Math.min(i, points.length - 1)];
             double[] st = flat(way, face.points()[Math.min(i, points.length - 1)]);
-            double s = Mth.clamp(st[0], 0, 1);
-            double t = Mth.clamp(st[1], 0, 1);
+            double s = Mth.clamp(all == null ? st[0] : (st[0] - all[0]) / all[1], 0, 1);
+            double t = Mth.clamp(all == null ? st[1] : (st[1] - all[2]) / all[3], 0, 1);
             int o = i * STRIDE;
             out[o] = Float.floatToRawIntBits((float) p.x);
             out[o + 1] = Float.floatToRawIntBits((float) p.y);
@@ -559,6 +580,21 @@ final class CoverModel extends BakedModelWrapper<BakedModel> {
             out[o + 7] = (int) Math.round(n.x * 127) & 255 | ((int) Math.round(n.y * 127) & 255) << 8 | ((int) Math.round(n.z * 127) & 255) << 16;
         }
         return new BakedQuad(out, tint, moved ? Direction.getNearest(n.x, n.y, n.z) : way, sprite, shade);
+    }
+
+    /** Where a face starts and how long it is, across and down. */
+    private static double[] around(Face face, Direction way) {
+        double[] out = {9, -9, 9, -9};
+        for (Vec3 p : face.points()) {
+            double[] st = flat(way, p);
+            out[0] = Math.min(out[0], st[0]);
+            out[1] = Math.max(out[1], st[0]);
+            out[2] = Math.min(out[2], st[1]);
+            out[3] = Math.max(out[3], st[1]);
+        }
+        out[1] = Math.max(out[1] - out[0], 1e-6);
+        out[3] = Math.max(out[3] - out[2], 1e-6);
+        return out;
     }
 
     /** Solves value = a + b * s + c * t from three corners of a quad, or null if they lie on one line. */
@@ -579,7 +615,7 @@ final class CoverModel extends BakedModelWrapper<BakedModel> {
     }
 
     /** The plant's own model, a little smaller and standing in the pot. */
-    private static void plant(List<BakedQuad> out, BlockState plant, RenderType layer) {
+    static void plant(List<BakedQuad> out, BlockState plant, RenderType layer, float size, float up) {
         BakedModel model = modelOf(plant);
         if (layer != null && !model.getRenderTypes(plant, RandomSource.create(42), ModelData.EMPTY).contains(layer)) {
             return;
@@ -590,16 +626,16 @@ final class CoverModel extends BakedModelWrapper<BakedModel> {
                 int[] data = quad.getVertices().clone();
                 int step = data.length / 4;
                 for (int v = 0; v < 4; v++) {
-                    data[v * step] = move(data[v * step], 0.125F);
-                    data[v * step + 1] = move(data[v * step + 1], 0.25F);
-                    data[v * step + 2] = move(data[v * step + 2], 0.125F);
+                    data[v * step] = move(data[v * step], size, (1 - size) / 2);
+                    data[v * step + 1] = move(data[v * step + 1], size, up);
+                    data[v * step + 2] = move(data[v * step + 2], size, (1 - size) / 2);
                 }
                 out.add(new BakedQuad(data, quad.isTinted() ? tint(quad.getTintIndex(), false, INSERT) : -1, quad.getDirection(), quad.getSprite(), quad.isShade(), false));
             }
         }
     }
 
-    private static int move(int bits, float by) {
-        return Float.floatToRawIntBits(Float.intBitsToFloat(bits) * 0.75F + by);
+    private static int move(int bits, float size, float by) {
+        return Float.floatToRawIntBits(Float.intBitsToFloat(bits) * size + by);
     }
 }

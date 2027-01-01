@@ -1,0 +1,23 @@
+{
+ "type": "framewright:bench",
+ "group": "park",
+ "order": 559,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "tag": "forge:glass"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "framewright:display_stand",
+  "count": 1
+ }
+}

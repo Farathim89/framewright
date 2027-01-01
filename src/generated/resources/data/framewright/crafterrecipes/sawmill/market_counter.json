@@ -1,0 +1,13 @@
+{
+ "type": "recipe",
+ "crafter": "sawmill_crafting",
+ "inputs": [
+  {
+   "item": "framewright:block",
+   "count": 3
+  }
+ ],
+ "result": "framewright:market_counter",
+ "count": 1,
+ "intermediate": "minecraft:air"
+}

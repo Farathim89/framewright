@@ -1,0 +1,29 @@
+{
+ "type": "framewright:bench",
+ "group": "bridges",
+ "order": 447,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 3
+  },
+  {
+   "ingredient": {
+    "tag": "forge:ingots/iron"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "tag": "forge:string"
+   },
+   "count": 2
+  }
+ ],
+ "result": {
+  "item": "framewright:winch",
+  "count": 1
+ }
+}

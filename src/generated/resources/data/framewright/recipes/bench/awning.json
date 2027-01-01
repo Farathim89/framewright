@@ -1,0 +1,29 @@
+{
+ "type": "framewright:bench",
+ "group": "park",
+ "order": 557,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "minecraft:wool"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "tag": "forge:ingots/iron"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "framewright:awning",
+  "count": 4
+ }
+}

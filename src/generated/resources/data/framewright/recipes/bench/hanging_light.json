@@ -1,7 +1,7 @@
 {
  "type": "framewright:bench",
  "group": "lights",
- "order": 433,
+ "order": 664,
  "costs": [
   {
    "ingredient": {

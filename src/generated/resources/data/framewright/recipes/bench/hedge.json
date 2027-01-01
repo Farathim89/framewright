@@ -1,0 +1,23 @@
+{
+ "type": "framewright:bench",
+ "group": "park",
+ "order": 555,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "minecraft:leaves"
+   },
+   "count": 2
+  }
+ ],
+ "result": {
+  "item": "framewright:hedge",
+  "count": 4
+ }
+}

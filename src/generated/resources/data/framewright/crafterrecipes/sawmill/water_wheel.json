@@ -1,0 +1,17 @@
+{
+ "type": "recipe",
+ "crafter": "sawmill_crafting",
+ "inputs": [
+  {
+   "item": "framewright:block",
+   "count": 8
+  },
+  {
+   "item": "minecraft:iron_ingot",
+   "count": 2
+  }
+ ],
+ "result": "framewright:water_wheel",
+ "count": 1,
+ "intermediate": "minecraft:air"
+}

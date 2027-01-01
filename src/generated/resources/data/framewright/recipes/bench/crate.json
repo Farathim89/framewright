@@ -1,0 +1,23 @@
+{
+ "type": "framewright:bench",
+ "group": "bridges",
+ "order": 449,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "tag": "forge:chests/wooden"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "framewright:crate",
+  "count": 1
+ }
+}

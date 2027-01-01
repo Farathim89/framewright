@@ -1,0 +1,23 @@
+{
+ "type": "framewright:bench",
+ "group": "walls",
+ "order": 229,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 8
+  },
+  {
+   "ingredient": {
+    "tag": "forge:ingots/iron"
+   },
+   "count": 2
+  }
+ ],
+ "result": {
+  "item": "framewright:water_wheel",
+  "count": 1
+ }
+}

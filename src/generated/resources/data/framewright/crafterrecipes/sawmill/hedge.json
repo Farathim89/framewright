@@ -1,0 +1,17 @@
+{
+ "type": "recipe",
+ "crafter": "sawmill_crafting",
+ "inputs": [
+  {
+   "item": "framewright:block",
+   "count": 1
+  },
+  {
+   "item": "minecraft:oak_leaves",
+   "count": 2
+  }
+ ],
+ "result": "framewright:hedge",
+ "count": 4,
+ "intermediate": "minecraft:air"
+}

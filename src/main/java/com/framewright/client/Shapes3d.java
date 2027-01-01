@@ -3,8 +3,10 @@ package com.framewright.client;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.framewright.Bridge;
 import com.framewright.Blocks;
 import com.framewright.Framewright;
+import com.framewright.Railing;
 import com.framewright.Panels;
 import com.framewright.Pieces;
 import com.framewright.Plain;
@@ -33,6 +35,8 @@ final class Shapes3d {
     }
 
     private final List<Face> faces = new ArrayList<>();
+    /** What the sloped surfaces are made of right now. */
+    private int tex = Shaped.FRAME;
 
     private Shapes3d() {
     }
@@ -57,7 +61,7 @@ final class Shapes3d {
         if (state.getBlock() instanceof Shaped block) {
             Shapes3d s = new Shapes3d();
             for (Shaped.Box box : block.boxes(state, place)) {
-                s.box(box, block, state, place);
+                s.split(box, block, state, place);
             }
             for (Shaped.Band band : block.bands(state)) {
                 s.band(band);
@@ -91,14 +95,45 @@ final class Shapes3d {
             double edge = q.get(way.getAxis());
             flat &= Math.abs(edge - (way.getAxisDirection() == Direction.AxisDirection.POSITIVE ? 1 : 0)) < 1e-6;
         }
-        faces.add(new Face(p, flat ? way : null));
+        faces.add(new Face(p, p, flat ? way : null, tex));
     }
 
-    private void box(Shaped.Box b, Shaped block, BlockState state, int place) {
+    /** A part that reaches out of our block is cut where the next blocks begin, as pictures end there. */
+    private void split(Shaped.Box b, Shaped block, BlockState state, int place) {
+        boolean out = b.x0() < 0 || b.y0() < 0 || b.z0() < 0 || b.x1() > 16 || b.y1() > 16 || b.z1() > 16;
+        if (!out || block instanceof Panels.Panel || Shaped.flame(b.tex())) {
+            box(b, block, state, place, b);
+            return;
+        }
+        for (double x = b.x0(); ; x = next(x)) {
+            for (double y = b.y0(); ; y = next(y)) {
+                for (double z = b.z0(); ; z = next(z)) {
+                    box(new Shaped.Box(x, y, z, Math.min(next(x), b.x1()), Math.min(next(y), b.y1()), Math.min(next(z), b.z1()), b.tex(), b.fixed()), block, state, place, b);
+                    if (next(z) >= b.z1()) {
+                        break;
+                    }
+                }
+                if (next(y) >= b.y1()) {
+                    break;
+                }
+            }
+            if (next(x) >= b.x1()) {
+                break;
+            }
+        }
+    }
+
+    private static double next(double at) {
+        return Math.floor(at / 16 + 1) * 16;
+    }
+
+    private void box(Shaped.Box b, Shaped block, BlockState state, int place, Shaped.Box whole) {
         boolean plane = b.z1() - b.z0() < 1e-6;
+        boolean across = b.x1() - b.x0() < 1e-6;
+        boolean level = b.y1() - b.y0() < 1e-6;
         boolean panel = block instanceof Panels.Panel && b.tex() == Shaped.FRAME;
         for (Direction way : Direction.values()) {
-            if (plane && way.getAxis() != Direction.Axis.Z) {
+            if (plane && way.getAxis() != Direction.Axis.Z || across && way.getAxis() != Direction.Axis.X || level && way.getAxis() != Direction.Axis.Y) {
                 continue;
             }
             if (panel && !(state.getValue(Panels.Panel.OPEN) && b.fixed()) && (way == Direction.WEST && b.x0() <= 0 && Shaped.left(place) > 0 && joined(state, place, true) && meets(b, way, block, state, place)
@@ -125,7 +160,15 @@ final class Shapes3d {
                 case WEST -> b.x0();
                 case EAST -> 16 - b.x1();
             };
-            if (edge == 0 && block.open(state, way)) {
+            boolean inner = switch (way) {
+                case DOWN -> b.y0() > whole.y0();
+                case UP -> b.y1() < whole.y1();
+                case NORTH -> b.z0() > whole.z0();
+                case SOUTH -> b.z1() < whole.z1();
+                case WEST -> b.x0() > whole.x0();
+                case EAST -> b.x1() < whole.x1();
+            };
+            if (inner || edge == 0 && block.open(state, way)) {
                 continue;
             }
             Vec3[] points = new Vec3[4];
@@ -143,7 +186,11 @@ final class Shapes3d {
     }
 
     private static double back(double from, double to) {
-        return to > 16 && from >= 16 ? -16 : from < 0 && to <= 0 ? 16 : 0;
+        if (from >= 0 && to <= 16) {
+            return 0;
+        }
+        double start = Math.floor((from + to) / 32) * 16; // of the block it is in
+        return from >= start && to <= start + 16 ? -start : 0;
     }
 
     /** Whether the next piece of the same panel has a part that hides this side completely. */
@@ -177,6 +224,7 @@ final class Shapes3d {
     /** The surface of a band: its two lines, its ends, and a cap on each side. */
     private void band(Shaped.Band b) {
         int n = b.along().length;
+        tex = b.tex();
         for (int i = 1; i < n; i++) {
             double a0 = b.along()[i - 1], a1 = b.along()[i], l0 = b.low()[i - 1], l1 = b.low()[i], h0 = b.high()[i - 1], h1 = b.high()[i];
             if (h0 - l0 < 1e-6 && h1 - l1 < 1e-6) {
@@ -280,6 +328,31 @@ final class Shapes3d {
                 }
                 if (block instanceof Plain.Pane) {
                     state = state.setValue(BlockStateProperties.EAST, true).setValue(BlockStateProperties.WEST, true);
+                }
+                if (block instanceof Railing) { // from its edge to the middle
+                    List<Face> middle = new ArrayList<>();
+                    for (Face face : of(state, 0xFFFF, 0)) {
+                        Vec3[] at = new Vec3[face.at().length];
+                        for (int i = 0; i < at.length; i++) {
+                            at[i] = face.at()[i].add(0, 0, 0.42);
+                        }
+                        middle.add(new Face(face.points(), at, null, face.tex()));
+                    }
+                    yield middle;
+                }
+                if (block instanceof Bridge part && part.inHand() != Bridge.IN_HAND) {
+                    yield of(state, 0xFFFF, part.inHand());
+                }
+                if (block instanceof Bridge) { // twice as high as others, so it is made smaller
+                    List<Face> small = new ArrayList<>();
+                    for (Face face : of(state, 0xFFFF, Bridge.IN_HAND)) {
+                        Vec3[] at = new Vec3[face.at().length];
+                        for (int i = 0; i < at.length; i++) {
+                            at[i] = face.at()[i].scale(0.8).add(0.1, -0.5, 0.1);
+                        }
+                        small.add(new Face(face.points(), at, face.cull(), face.tex()));
+                    }
+                    yield small;
                 }
                 yield of(state, 0xFFFF, 0);
             }
@@ -393,7 +466,7 @@ final class Shapes3d {
         return out;
     }
 
-    private static Vec3[] turn(Vec3[] in, Direction facing, boolean flip) {
+    static Vec3[] turn(Vec3[] in, Direction facing, boolean flip) {
         Vec3[] points = new Vec3[in.length];
         for (int i = 0; i < points.length; i++) {
             Vec3 v = in[flip ? points.length - 1 - i : i];

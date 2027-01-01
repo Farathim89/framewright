@@ -62,6 +62,7 @@ public class Framewright {
     public static final RegistryObject<Item> HAMMER = tool("hammer");
     public static final RegistryObject<Item> CHISEL = tool("chisel");
     public static final RegistryObject<Item> STENCIL = tool("stencil");
+    public static final RegistryObject<Item> GUIDE = ITEMS.register("guide", () -> new GuideItem(new Item.Properties().stacksTo(1)));
 
     public static final RegistryObject<Block> BLOCK = add("block", Blocks.Cube::new);
     public static final RegistryObject<Block> SLOPE = add("slope", p -> new Blocks.Slope(p, SlopeShape.SLOPE));
@@ -92,6 +93,38 @@ public class Framewright {
     public static final RegistryObject<Block> PILLAR = add("pillar", Pieces.Pillar::new);
     public static final RegistryObject<Block> ARCH = add("arch", Pieces.Arch::new);
     public static final RegistryObject<Block> ROUND_WALL = add("round_wall", Pieces.RoundWall::new);
+    // solid, or colonists would take one that lies in water for water
+    public static final RegistryObject<Block> BRIDGE = add("bridge", p -> new Bridge(p.strength(1.5F, 3.0F).dynamicShape().forceSolidOn()));
+    public static final RegistryObject<Block> BRIDGE_STEPS = add("bridge_steps", p -> new BridgeParts.Steps(p.strength(1.5F, 3.0F).dynamicShape().forceSolidOn()));
+    public static final RegistryObject<Block> BRIDGE_ROOF = add("bridge_roof", p -> new BridgeParts.Roof(p.strength(1.5F, 3.0F).dynamicShape().forceSolidOn()));
+    public static final RegistryObject<Block> BRIDGE_SUPPORT = add("bridge_support", p -> new BridgeParts.Support(p.strength(1.5F, 3.0F).dynamicShape()));
+    public static final RegistryObject<Block> DRAWBRIDGE = add("drawbridge", p -> new Drawbridge(p.strength(1.5F, 3.0F).dynamicShape().forceSolidOn()));
+    public static final RegistryObject<Block> RAILING = add("railing", p -> new Railing(p.strength(1.5F, 3.0F).dynamicShape()));
+    public static final RegistryObject<Block> BOAT_LANDING = add("boat_landing", p -> new Docks.Landing(p.strength(1.5F, 3.0F).dynamicShape().forceSolidOn()));
+    public static final RegistryObject<Block> DOCK_LADDER = add("dock_ladder", p -> new Docks.DockLadder(p.strength(1.5F, 3.0F).dynamicShape()));
+    public static final RegistryObject<Block> MOORING_POST = add("mooring_post", p -> new Docks.MooringPost(p.strength(1.5F, 3.0F).dynamicShape()));
+    public static final RegistryObject<Block> BRIDGE_CHAIN = add("bridge_chain", p -> new Hoists.BridgeChain(p.noCollission().strength(1.5F, 3.0F)));
+    public static final RegistryObject<Block> WINCH = add("winch", p -> new Hoists.Winch(p.strength(1.5F, 3.0F)));
+    public static final RegistryObject<Block> CRANE = add("crane", p -> new Hoists.Crane(p.strength(1.5F, 3.0F).dynamicShape()));
+    public static final RegistryObject<Block> CRATE = add("crate", p -> new Harbour.Crate(p.strength(1.5F, 3.0F)));
+    public static final RegistryObject<Block> FISHING_NET = add("fishing_net", p -> new Harbour.Net(p.noCollission().strength(0.5F).dynamicShape()));
+    public static final RegistryObject<Block> BUOY = add("buoy", p -> new Harbour.Buoy(p.strength(1.0F, 3.0F)));
+    public static final RegistryObject<Block> WATER_WHEEL = add("water_wheel", p -> new Mills.Wheel(p.strength(1.5F, 3.0F)));
+    public static final RegistryObject<Block> WINDMILL_SAILS = add("windmill_sails", p -> new Mills.Sails(p.strength(1.5F, 3.0F)));
+    public static final RegistryObject<Block> FLAG_POLE = add("flag_pole", p -> new Flags.Pole(p.dynamicShape()));
+    public static final RegistryObject<Block> FLAG = add("flag", p -> new Flags.Flag(p.noCollission().dynamicShape()));
+    public static final RegistryObject<Block> BANNER = add("banner", p -> new Flags.Banner(p.noCollission()));
+    public static final RegistryObject<Block> FOUNTAIN = add("fountain", p -> new Park.Fountain(p.strength(1.5F, 3.0F).dynamicShape()));
+    public static final RegistryObject<Block> PARK_BENCH = add("park_bench", p -> new Park.ParkBench(p.dynamicShape()));
+    public static final RegistryObject<Block> PLANTER = add("planter", p -> new Park.Planter(p.dynamicShape()));
+    public static final RegistryObject<Block> HEDGE = add("hedge", p -> new Park.Hedge(p.strength(0.6F).sound(SoundType.GRASS).dynamicShape()));
+    public static final RegistryObject<Block> GARDEN_ARCH = add("garden_arch", p -> new Park.GardenArch(p.dynamicShape()));
+    public static final RegistryObject<Block> AWNING = add("awning", p -> new Market.Awning(p.strength(0.6F).sound(SoundType.WOOL).dynamicShape()));
+    public static final RegistryObject<Block> MARKET_COUNTER = add("market_counter", p -> new Market.Counter(p.strength(1.5F, 3.0F).dynamicShape()));
+    public static final RegistryObject<Block> DISPLAY_STAND = add("display_stand", p -> new Market.Stand(p.strength(1.5F, 3.0F)));
+    public static final RegistryObject<Block> GOODS_BARREL = add("goods_barrel", p -> new Market.Barrel(p.strength(1.5F, 3.0F)));
+    public static final RegistryObject<Block> CLOCK = add("clock", p -> new Clocks.Clock(p.noCollission().strength(1.5F, 3.0F)));
+    public static final RegistryObject<Block> BELL = add("bell", p -> new Clocks.Bell(p.strength(1.5F, 3.0F)));
     public static final RegistryObject<Block> SCAFFOLD = add("scaffold", p -> new Scaffold(p.noCollission().strength(0.4F).sound(SoundType.SCAFFOLDING).dynamicShape().pushReaction(PushReaction.DESTROY)));
     public static final RegistryObject<Block> CHAIR = add("chair", Furniture.Chair::new);
     public static final RegistryObject<Block> TABLE = add("table", Furniture.Table::new);
@@ -134,10 +167,15 @@ public class Framewright {
 
     public static final RegistryObject<BlockEntityType<CoverEntity>> COVER_ENTITY = ENTITIES.register("cover", () -> type(CoverEntity::new,
         ALL.values().stream().map(RegistryObject::get).filter(b -> !(b instanceof Blocks.Safe) && !(b instanceof Blocks.Daylight)
-            && !(b instanceof Signs) && !(b instanceof Furniture.Shelf) && !(b instanceof Furniture.Cabinet)).toArray(Block[]::new)));
+            && !(b instanceof Signs) && !(b instanceof Hoists.BridgeChain) && !(b instanceof Moving) && !(b instanceof Furniture.Shelf) && !(b instanceof Furniture.Cabinet)).toArray(Block[]::new)));
     public static final RegistryObject<BlockEntityType<SafeEntity>> SAFE_ENTITY = ENTITIES.register("safe", () -> type(SafeEntity::new, SAFE.get()));
-    public static final RegistryObject<BlockEntityType<StoreEntity>> STORE_ENTITY = ENTITIES.register("store", () -> type(StoreEntity::new, SHELF.get(), CABINET.get()));
+    public static final RegistryObject<BlockEntityType<StoreEntity>> STORE_ENTITY = ENTITIES.register("store", () -> type(StoreEntity::new, SHELF.get(), CABINET.get(), CRATE.get(),
+        MARKET_COUNTER.get(), DISPLAY_STAND.get(), GOODS_BARREL.get()));
     public static final RegistryObject<BlockEntityType<SignEntity>> SIGN_ENTITY = ENTITIES.register("sign", () -> type(SignEntity::new, SIGN.get(), HANGING_SIGN.get()));
+    public static final RegistryObject<BlockEntityType<Hoists.ChainEntity>> CHAIN_ENTITY = ENTITIES.register("bridge_chain", () -> type(Hoists.ChainEntity::new, BRIDGE_CHAIN.get()));
+    public static final RegistryObject<BlockEntityType<Moving.Entity>> MOVING_ENTITY = ENTITIES.register("moving", () -> type(Moving.Entity::new,
+        WATER_WHEEL.get(), WINDMILL_SAILS.get(), FLAG.get(), BANNER.get(), CLOCK.get()));
+    public static final RegistryObject<BlockEntityType<Clocks.BellEntity>> BELL_ENTITY = ENTITIES.register("bell", () -> type(Clocks.BellEntity::new, BELL.get()));
     public static final RegistryObject<EntityType<SeatEntity>> SEAT = MOBS.register("seat", () -> EntityType.Builder.<SeatEntity>of(SeatEntity::new, MobCategory.MISC)
         .sized(0.1F, 0.1F).noSave().noSummon().fireImmune().clientTrackingRange(6).build("seat"));
     public static final RegistryObject<BlockEntityType<CoverEntity.Daylight>> DAYLIGHT_ENTITY =
@@ -147,6 +185,7 @@ public class Framewright {
     private static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
         .title(Component.translatable("itemGroup.framewright")).icon(() -> HAMMER.get().getDefaultInstance())
         .displayItems((params, out) -> {
+            out.accept(GUIDE.get());
             out.accept(BENCH_ITEM.get());
             TAB_ITEMS.forEach(i -> out.accept(i.get()));
         }).build());
@@ -223,6 +262,54 @@ public class Framewright {
         }
         if (block instanceof Blocks.Bed) {
             return new BedItem(block, p.stacksTo(1));
+        }
+        if (block instanceof Drawbridge) {
+            return new Drawbridge.Item(block, p);
+        }
+        if (block instanceof Railing) {
+            return new Railing.Item(block, p);
+        }
+        if (block instanceof Docks.MooringPost) {
+            return new Bridge.PartItem(block, p, 2) {
+            };
+        }
+        if (block instanceof Hoists.BridgeChain || block instanceof Hoists.Winch || block instanceof Harbour.Crate) {
+            return new Bridge.PartItem(block, p, block instanceof Harbour.Crate ? 2 : 3) {
+            };
+        }
+        if (block instanceof Flags.Pole || block instanceof Flags.Flag) {
+            return new Flags.Item(block, p);
+        }
+        if (block instanceof Park.GardenArch) {
+            return new Park.GardenArch.Item(block, p);
+        }
+        if (block instanceof Market.Awning) {
+            return new Market.Awning.Item(block, p);
+        }
+        if (block instanceof Park.Fountain || block instanceof Park.Planter || block instanceof Park.Hedge || block instanceof Park.ParkBench || block instanceof Market.Counter
+                || block instanceof Market.Stand || block instanceof Market.Barrel) {
+            return new Bridge.PartItem(block, p, 2) {
+            };
+        }
+        if (block instanceof Mills.Turner || block instanceof Flags.Banner || block instanceof Clocks.Clock || block instanceof Clocks.Bell) {
+            return new Bridge.PartItem(block, p, 3) {
+            };
+        }
+        if (block instanceof Hoists.Crane) {
+            return new Hoists.Crane.Item(block, p);
+        }
+        if (block instanceof Harbour.Net) {
+            return new Harbour.Net.Item(block, p);
+        }
+        if (block instanceof Harbour.Buoy) {
+            return new Harbour.Buoy.Item(block, p);
+        }
+        if (block instanceof Docks.DockLadder) {
+            return new Docks.DockLadder.Item(block, p);
+        }
+        if (block instanceof Bridge) {
+            return block instanceof BridgeParts.Steps ? new BridgeParts.Steps.Item(block, p) : block instanceof BridgeParts.Roof ? new BridgeParts.Roof.Item(block, p)
+                : block instanceof BridgeParts.Support ? new BridgeParts.Support.Item(block, p) : new Bridge.Item(block, p, block instanceof Docks.Landing ? 3 : 4);
         }
         if (block instanceof Scaffold) {
             return new Scaffold.Item(block, p);

@@ -1,6 +1,8 @@
 {
  "replace": false,
  "values": [
+  "framewright:flag_pole",
+  "framewright:flag",
   "framewright:street_light",
   "framewright:bright_street_light",
   "framewright:brightest_street_light",

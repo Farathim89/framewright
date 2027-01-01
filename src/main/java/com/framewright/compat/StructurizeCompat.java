@@ -3,10 +3,12 @@ package com.framewright.compat;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.framewright.Bridge;
 import com.framewright.Blocks;
 import com.framewright.Cover;
 import com.framewright.CoverEntity;
 import com.framewright.Lights;
+import com.framewright.Railing;
 import com.ldtteam.structurize.placement.IPlacementContext;
 import com.ldtteam.structurize.placement.handlers.placement.IPlacementHandler;
 import com.ldtteam.structurize.placement.handlers.placement.PlacementHandlers;
@@ -119,6 +121,10 @@ public final class StructurizeCompat implements IPlacementHandler {
             return List.of();
         }
         List<ItemStack> items = new ArrayList<>(usual(level, pos, state).getRequiredItems(level, pos, state, tag, context));
+        if (state.getBlock() instanceof Railing && !items.isEmpty()) { // one for every edge
+            items.set(0, items.get(0).copyWithCount(Math.max(1, (int) state.getValues().entrySet().stream()
+                .filter(v -> net.minecraft.world.level.block.PipeBlock.PROPERTY_BY_DIRECTION.containsValue(v.getKey()) && v.getValue() == Boolean.TRUE).count())));
+        }
         if (tag != null && !items.isEmpty()) {
             CoverEntity entity = new CoverEntity(pos, state);
             entity.load(tag);
@@ -135,6 +141,17 @@ public final class StructurizeCompat implements IPlacementHandler {
         if (world.hasProperty(Lights.MODE) && plan.hasProperty(Lights.MODE)) { // whether a lamp is on right now does not matter
             world = world.setValue(Lights.LIT, plan.getValue(Lights.LIT));
         }
+        if (world.hasProperty(Bridge.WATERLOGGED) && plan.hasProperty(Bridge.WATERLOGGED)) { // a bridge that was drawn on dry land may stand in water
+            world = world.setValue(Bridge.WATERLOGGED, plan.getValue(Bridge.WATERLOGGED));
+        }
+        if (world.is(plan.getBlock()) && world.hasProperty(com.framewright.Mills.Turner.RUNNING)) { // a mill may be stopped
+            world = world.setValue(com.framewright.Mills.Turner.RUNNING, plan.getValue(com.framewright.Mills.Turner.RUNNING)).setValue(com.framewright.Mills.Turner.POWERED, plan.getValue(com.framewright.Mills.Turner.POWERED));
+        }
+        for (Property<?> powered : List.of(com.framewright.Park.Fountain.POWERED)) { // so may a fountain or a bell have a signal or not
+            if (world.is(plan.getBlock()) && world.hasProperty(powered) && (world.getBlock() instanceof com.framewright.Park.Fountain || world.getBlock() instanceof com.framewright.Clocks.Bell)) {
+                world = same(world, plan, powered);
+            }
+        }
         if (!world.equals(plan)) {
             return false;
         }
@@ -143,6 +160,6 @@ public final class StructurizeCompat implements IPlacementHandler {
         }
         CoverEntity wanted = new CoverEntity(now.getBlockPos(), plan);
         wanted.load(data.getB());
-        return now.look().cover() == wanted.look().cover() && now.look().dye() == wanted.look().dye() && now.look().sides().equals(wanted.look().sides());
+        return now.look().cover() == wanted.look().cover() && now.look().dye() == wanted.look().dye() && now.look().picture() == wanted.look().picture() && now.look().sides().equals(wanted.look().sides());
     }
 }

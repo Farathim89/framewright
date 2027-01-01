@@ -2,6 +2,7 @@
  "replace": false,
  "values": [
   "framewright:ladder",
+  "framewright:dock_ladder",
   "framewright:scaffold"
  ]
 }

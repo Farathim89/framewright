@@ -77,8 +77,13 @@ public final class Lights {
                 for (String tip : new String[] {"tip", "side", "looks"}) {
                     lines.add(Component.translatable("item.framewright.street_light." + tip).withStyle(ChatFormatting.GRAY));
                 }
+            } else if (getBlock() instanceof Harbour.Buoy) {
+                lines.add(Component.translatable("item.framewright.buoy.tip").withStyle(ChatFormatting.GRAY));
             } else if (getBlock() instanceof Hanging) {
                 lines.add(Component.translatable("item.framewright.hanging_light.tip").withStyle(ChatFormatting.GRAY));
+            }
+            if (getBlock() instanceof Lantern || getBlock() instanceof Hanging) {
+                lines.add(Component.translatable("item.framewright.street_light.looks").withStyle(ChatFormatting.GRAY));
             }
             lines.add(Component.translatable("item.framewright.light.tip").withStyle(ChatFormatting.GRAY));
             lines.add(Component.translatable("item.framewright.light.dye").withStyle(ChatFormatting.GRAY));
@@ -100,16 +105,16 @@ public final class Lights {
 
     // ---- parts that several lamps share
 
-    private static int glass(BlockState state) {
+    static int glass(BlockState state) {
         return state.getValue(LIT) ? Shaped.LIGHT : Shaped.DARK;
     }
 
-    private static Shaped.Box middle(double x, double y, double z, double wide, double tall, int tex) {
+    static Shaped.Box middle(double x, double y, double z, double wide, double tall, int tex) {
         return new Shaped.Box(x - wide / 2, y, z - wide / 2, x + wide / 2, y + tall, z + wide / 2, tex);
     }
 
     /** Glass between four corner posts, with a floor and a lid. */
-    private static void cage(List<Shaped.Box> out, double y, double z, double wide, double tall, int glass) {
+    static void cage(List<Shaped.Box> out, double y, double z, double wide, double tall, int glass) {
         double half = wide / 2;
         out.add(middle(8, y, z, wide, 1, Shaped.FRAME));
         out.add(middle(8, y + tall - 1, z, wide, 1, Shaped.FRAME));
@@ -129,8 +134,11 @@ public final class Lights {
         out.add(new Shaped.Box(6, y + 2, z - 4, 10, y + 6, z + 4, glass));
     }
 
-    private static int flame(int glass) {
-        return glass == Shaped.LIGHT ? Shaped.FIRE : glass;
+    /** A standing sheet of flame, seen from the front or from the side. */
+    private static void sheet(List<Shaped.Box> out, double x, double y, double z, double wide, double tall, boolean side, int tex) {
+        double a = side ? 0.01 : wide / 2;
+        double b = side ? wide / 2 : 0.01;
+        out.add(new Shaped.Box(x - a, y, z - b, x + a, y + tall, z + b, tex));
     }
 
     /** A candle between four thin posts, open at the sides. */
@@ -138,7 +146,10 @@ public final class Lights {
         cage(out, y, z, wide, tall, NO_GLASS);
         out.add(middle(8, y + 1, z, 2.5, tall - 5.5, Shaped.WAX));
         out.add(middle(8, y + tall - 4.5, z, 0.4, 0.5, Shaped.IRON));
-        out.add(middle(8, y + tall - 4, z, 1.2, 1.8, flame(glass)));
+        if (glass == Shaped.LIGHT) {
+            sheet(out, 8, y + tall - 4, z, 3, 3, false, Shaped.CANDLE);
+            sheet(out, 8, y + tall - 4, z, 3, 3, true, Shaped.CANDLE);
+        }
     }
 
     /** Fire in a basket of iron bars, 8 across and 9 high with the flames. */
@@ -153,9 +164,14 @@ public final class Lights {
             out.add(new Shaped.Box(4, y + 3.6, z + side, 12, y + 4.6, z + side + 0.8));
             out.add(new Shaped.Box(8 + side, y + 3.6, z - 3.2, 8.8 + side, y + 4.6, z + 3.2));
         }
-        out.add(middle(8, y + 1, z, 5.5, 3, flame(glass)));
-        out.add(middle(8, y + 4, z, 4, 2.5, flame(glass)));
-        out.add(middle(8, y + 6.5, z, 2, 2.5, flame(glass)));
+        out.add(middle(8, y + 1, z, 5.5, 1.5, glass == Shaped.LIGHT ? Shaped.EMBERS : Shaped.DARK));
+        out.add(middle(8, y + 2.5, z, 3.5, 0.8, glass == Shaped.LIGHT ? Shaped.EMBERS : Shaped.DARK));
+        if (glass == Shaped.LIGHT) {
+            for (double at : new double[] {-1.3, 1.3}) {
+                sheet(out, 8, y + 1.5, z + at, 6.4, 7.5, false, Shaped.FIRE);
+                sheet(out, 8 + at, y + 1.5, z, 6.4, 7.5, true, Shaped.FIRE);
+            }
+        }
     }
 
     /** A round lantern of paper with thin hoops, 9 across and 8 high. */
@@ -236,11 +252,18 @@ public final class Lights {
         }
     }
 
-    /** Tells which look a street light has now. */
-    private static BlockState look(BlockState state, IntegerProperty style, Player player) {
+    /** What a fire basket hangs on. */
+    private static void bail(List<Shaped.Box> out, double y, double top) {
+        out.add(middle(4.5, y, 8, 0.6, top - y, Shaped.IRON));
+        out.add(middle(11.5, y, 8, 0.6, top - y, Shaped.IRON));
+        out.add(new Shaped.Box(4, top, 7.5, 12, top + 1, 8.5));
+    }
+
+    /** Gives a light its next look and tells which one that is. */
+    private static BlockState look(BlockState state, IntegerProperty style, Player player, String kind) {
         BlockState next = state.cycle(style);
         if (player != null) {
-            Cover.say(player, "look" + next.getValue(style));
+            Cover.say(player, kind + next.getValue(style));
         }
         return next;
     }
@@ -458,8 +481,8 @@ public final class Lights {
 
         public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
         public static final EnumProperty<Hold> HOLD = EnumProperty.create("hold", Hold.class);
-        /** Lantern, big lantern, globe, lampshade. */
-        public static final IntegerProperty STYLE = IntegerProperty.create("style", 0, 3);
+        /** Lantern, big lantern, globe, lampshade, candle, fire basket, paper, modern. */
+        public static final IntegerProperty STYLE = IntegerProperty.create("style", 0, 7);
 
         public Lantern(Properties p) {
             super(p, Mode.ON);
@@ -507,6 +530,25 @@ public final class Lights {
                         out.add(new Box(5, y + 9, 7.5, 11, y + 10, 8.5, IRON));
                     }
                 }
+                case 4 -> {
+                    candle(out, y, 8, 7, 9, glass);
+                    out.add(middle(8, y + 9, 8, 4, 1, FRAME));
+                }
+                case 5 -> {
+                    basket(out, y, 8, glass);
+                    if (hold != Hold.FLOOR) {
+                        bail(out, y + 4.5, y + 9);
+                    }
+                }
+                case 6 -> {
+                    paper(out, y, 8, glass);
+                    out.add(middle(8, y + 8, 8, 2, 2, FRAME));
+                }
+                case 7 -> {
+                    out.add(middle(8, y, 8, 5, 1, FRAME));
+                    out.add(middle(8, y + 1, 8, 4, 8, glass));
+                    out.add(middle(8, y + 9, 8, 5, 1, FRAME));
+                }
                 default -> {
                     cage(out, y, 8, 6, 9, glass);
                     out.add(middle(8, y + 9, 8, 4, 1, FRAME));
@@ -527,7 +569,7 @@ public final class Lights {
 
         @Override
         public BlockState hammer(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit, CoverEntity entity) {
-            return state.cycle(STYLE);
+            return look(state, STYLE, player, "lantern");
         }
 
         @Override
@@ -639,8 +681,8 @@ public final class Lights {
     public static class Hanging extends Lamp {
         /** The lowest piece, which has the lamp. */
         public static final BooleanProperty BOTTOM = BlockStateProperties.BOTTOM;
-        /** Shade, lantern, globe, chandelier. */
-        public static final IntegerProperty STYLE = IntegerProperty.create("style", 0, 3);
+        /** Shade, lantern, globe, chandelier, candle, fire basket, paper, ring. */
+        public static final IntegerProperty STYLE = IntegerProperty.create("style", 0, 7);
 
         public Hanging(Properties p) {
             super(p.dynamicShape(), Mode.ON);
@@ -696,6 +738,25 @@ public final class Lights {
                         }
                         low = 6;
                     }
+                    case 4 -> {
+                        candle(out, 0, 8, 7, 9, glass);
+                        out.add(middle(8, 9, 8, 4, 1, FRAME));
+                        low = 10;
+                    }
+                    case 5 -> {
+                        basket(out, 0, 8, glass);
+                        bail(out, 4.5, 11);
+                        low = 12;
+                    }
+                    case 6 -> {
+                        out.add(middle(8, 0, 8, 1, 2, FRAME));
+                        paper(out, 2, 8, glass);
+                        low = 10;
+                    }
+                    case 7 -> {
+                        ring(out, 4, 8, 13, glass);
+                        low = 6.3;
+                    }
                     default -> {
                         out.add(middle(8, 1, 8, 5, 3, glass));
                         out.add(middle(8, 4, 8, 12, 2, FRAME));
@@ -706,7 +767,7 @@ public final class Lights {
                 }
             }
             double top = place == 0 ? 15 : 16;
-            out.add(middle(8, low, 8, style == 0 || style == 2 ? 1 : 1.5, top - low, IRON));
+            out.add(middle(8, low, 8, style == 0 || style == 2 || style > 5 ? 1 : 1.5, top - low, IRON));
             if (place == 0) {
                 out.add(middle(8, 15, 8, 6, 1, FRAME));
             }
@@ -756,7 +817,7 @@ public final class Lights {
 
         @Override
         public BlockState hammer(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit, CoverEntity entity) {
-            BlockState next = state.cycle(STYLE);
+            BlockState next = look(state, STYLE, player, "hanging");
             for (BlockPos at : cord(level, pos)) {
                 if (!at.equals(pos)) {
                     level.setBlock(at, level.getBlockState(at).setValue(STYLE, next.getValue(STYLE)), UPDATE_CLIENTS | UPDATE_KNOWN_SHAPE);
@@ -1310,7 +1371,7 @@ public final class Lights {
 
         @Override
         public BlockState hammer(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit, CoverEntity entity) {
-            BlockState next = look(state, STYLE, player);
+            BlockState next = look(state, STYLE, player, "look");
             for (BlockPos at : column(level, pos)) {
                 if (!at.equals(pos)) {
                     level.setBlock(at, level.getBlockState(at).setValue(STYLE, next.getValue(STYLE)), UPDATE_CLIENTS | UPDATE_KNOWN_SHAPE);
@@ -1433,7 +1494,7 @@ public final class Lights {
 
         @Override
         public BlockState hammer(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit, CoverEntity entity) {
-            return look(state, STYLE, player);
+            return look(state, STYLE, player, "look");
         }
 
         @Override

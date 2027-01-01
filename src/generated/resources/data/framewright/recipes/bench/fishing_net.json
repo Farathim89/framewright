@@ -1,0 +1,23 @@
+{
+ "type": "framewright:bench",
+ "group": "bridges",
+ "order": 450,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "forge:string"
+   },
+   "count": 4
+  }
+ ],
+ "result": {
+  "item": "framewright:fishing_net",
+  "count": 4
+ }
+}

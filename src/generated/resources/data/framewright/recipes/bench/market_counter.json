@@ -1,0 +1,17 @@
+{
+ "type": "framewright:bench",
+ "group": "park",
+ "order": 558,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 3
+  }
+ ],
+ "result": {
+  "item": "framewright:market_counter",
+  "count": 1
+ }
+}

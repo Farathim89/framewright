@@ -25,15 +25,15 @@ public class CoverEntity extends BlockEntity {
     public static final ModelProperty<Look> LOOK = new ModelProperty<>();
 
     /** Everything that changes how the block is drawn. Used as a cache key, so it never changes once made. */
-    public record Look(BlockState cover, int dye, int design, int overlay, BlockState insert, int corners, int place, List<Side> sides) {
+    public record Look(BlockState cover, int dye, int design, int overlay, BlockState insert, int corners, int place, List<Side> sides, int picture, int ink) {
         public static final Look NONE = new Look(null, -1, 0, 0, null, 0xFFFF);
 
         public Look(BlockState cover, int dye, int design, int overlay, BlockState insert, int corners) {
-            this(cover, dye, design, overlay, insert, corners, 0, List.of());
+            this(cover, dye, design, overlay, insert, corners, 0, List.of(), 0, 15);
         }
 
         public Look at(int newPlace) {
-            return new Look(cover, dye, design, overlay, insert, corners, newPlace, sides);
+            return new Look(cover, dye, design, overlay, insert, corners, newPlace, sides, picture, ink);
         }
 
         public Side side(Direction way) {
@@ -70,6 +70,9 @@ public class CoverEntity extends BlockEntity {
     private int place;
     private final Side[] sides = {Side.NONE, Side.NONE, Side.NONE, Side.NONE, Side.NONE, Side.NONE};
     private final ItemStack[] sideItems = {ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY};
+    /** On flags and banners: which picture, or 0, and its dye. */
+    private int picture;
+    private int ink = 15;
     private Look look = Look.NONE;
 
     public CoverEntity(BlockPos pos, BlockState state) {
@@ -109,6 +112,12 @@ public class CoverEntity extends BlockEntity {
 
     public void setDesign(int id) {
         design = id;
+        changed();
+    }
+
+    public void setPicture(int id, int colour) {
+        picture = id;
+        ink = colour;
         changed();
     }
 
@@ -155,7 +164,7 @@ public class CoverEntity extends BlockEntity {
     }
 
     boolean sameLook(CoverEntity other) {
-        return cover == other.cover && dye == other.dye && design == other.design && overlay == other.overlay && Arrays.equals(sides, other.sides);
+        return cover == other.cover && dye == other.dye && design == other.design && overlay == other.overlay && picture == other.picture && (picture == 0 || ink == other.ink) && Arrays.equals(sides, other.sides);
     }
 
     public void setCorners(int value) {
@@ -174,6 +183,8 @@ public class CoverEntity extends BlockEntity {
         dye = from.dye;
         design = from.design;
         overlay = from.overlay;
+        picture = from.picture;
+        ink = from.ink;
         for (int i = 0; i < 6; i++) {
             sides[i] = from.sides[i];
             sideItems[i] = from.sideItems[i].copy();
@@ -186,7 +197,7 @@ public class CoverEntity extends BlockEntity {
         for (Side side : sides) {
             plain &= side.equals(Side.NONE);
         }
-        return new Look(cover, dye, design, overlay, insert, corners, place, plain ? List.of() : List.of(sides));
+        return new Look(cover, dye, design, overlay, insert, corners, place, plain ? List.of() : List.of(sides), picture, ink);
     }
 
     public void changed() {
@@ -225,6 +236,10 @@ public class CoverEntity extends BlockEntity {
         tag.putInt("overlay", overlay);
         tag.putInt("corners", corners);
         tag.putInt("place", place);
+        if (picture > 0) {
+            tag.putInt("picture", picture);
+            tag.putInt("ink", ink);
+        }
         CompoundTag all = new CompoundTag();
         for (Direction way : Direction.values()) {
             Side side = sides[way.ordinal()];
@@ -269,6 +284,8 @@ public class CoverEntity extends BlockEntity {
         dye = tag.contains("dye") ? Math.max(-1, Math.min(15, tag.getInt("dye"))) : -1;
         design = Math.max(0, tag.getInt("design"));
         overlay = Math.max(0, tag.getInt("overlay"));
+        picture = Math.max(0, Math.min(Flags.Pictured.PICTURES.size(), tag.getInt("picture")));
+        ink = tag.contains("ink") ? tag.getInt("ink") & 15 : 15;
         corners = tag.contains("corners") ? tag.getInt("corners") & 0xFFFF : 0xFFFF;
         if (tag.contains("place")) { // else it was worked out just now, as the block was placed
             place = tag.getInt("place");
@@ -297,6 +314,24 @@ public class CoverEntity extends BlockEntity {
         CompoundTag tag = new CompoundTag();
         writeLook(tag); // not the contents of a safe: those stay on the server
         return tag;
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        roof();
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        roof();
+    }
+
+    private void roof() {
+        if (level != null && level.isClientSide && getBlockState().getBlock() instanceof BridgeParts.Roof) {
+            BridgeParts.Roof.redraw(level, worldPosition);
+        }
     }
 
     @Override

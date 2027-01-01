@@ -1,5 +1,6 @@
 """Writes every model, blockstate, recipe, tag and name of the mod into build/resources."""
 import json, os, subprocess, sys
+from guide_texts import START, TEXTS
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT, VAN = sys.argv[1:3]  # output, vanilla assets
 ID = 'framewright'
@@ -87,7 +88,7 @@ state('block', {'shape=0': v('block'), **{f'shape={i}': v(f'slab{i}') for i in r
 item('block')
 # drawn by Shapes3d; the model file only tells it which textures to use
 for n in ('slope', 'inner_corner_slope', 'outer_corner_slope', 'ridge', 'ridge_junction', 'flat_slope', 'steep_slope', 'half_slope', 'adjustable_block',
-          'garage_door', 'castle_gate', 'portcullis', 'sliding_gate', 'window', 'gutter', 'trim', 'pillar', 'arch', 'round_wall', 'scaffold',
+          'garage_door', 'castle_gate', 'portcullis', 'sliding_gate', 'window', 'gutter', 'trim', 'pillar', 'arch', 'round_wall', 'bridge', 'bridge_steps', 'bridge_roof', 'bridge_support', 'drawbridge', 'railing', 'boat_landing', 'dock_ladder', 'mooring_post', 'bridge_chain', 'winch', 'crane', 'crate', 'fishing_net', 'buoy', 'water_wheel', 'windmill_sails', 'flag_pole', 'flag', 'banner', 'fountain', 'park_bench', 'planter', 'hedge', 'garden_arch', 'awning', 'market_counter', 'display_stand', 'goods_barrel', 'clock', 'bell', 'scaffold',
           'chair', 'table', 'shelf', 'cabinet', 'lantern', 'hanging_light', 'corner_light', 'light_panel', 'light_block', 'street_light', 'bright_street_light', 'brightest_street_light', 'street_light_arm', 'pane', 'chain', 'carpet', 'bookshelf', 'sign', 'hanging_sign'):
     state(n, {'': v('shape')})
     item(n, T('shape'))
@@ -202,7 +203,7 @@ item('button', T('button_inventory'))
 for n in ('lever', 'lever_on'):
     put(f'{A}/models/block/{n}.json', {'parent': f'minecraft:block/{n}', 'textures': {'particle': F, 'base': F, 'lever': 'minecraft:block/lever'}})
 vanilla('lever', 'lever', [('lever', 'lever'), ('lever_on', 'lever_on')])
-item('lever', flat='minecraft:block/lever')
+item('lever', flat=f'{ID}:item/lever')
 for n, p in (('pressure_plate', 'pressure_plate_up'), ('pressure_plate_down', 'pressure_plate_down')):
     put(f'{A}/models/block/{n}.json', {'parent': f'minecraft:block/{p}', 'textures': {'texture': F}})
 state('pressure_plate', {'powered=false': v('pressure_plate'), 'powered=true': v('pressure_plate_down')})
@@ -234,7 +235,7 @@ state('torch', {f'facing={f},style={s}': v(m if f == 'up' else m + '_wall', y=EA
 item('torch', flat=f'{ID}:item/torch')
 put(f'{A}/models/block/flower_pot.json', {'parent': 'minecraft:block/flower_pot', 'textures': {'particle': F, 'flowerpot': F}})
 state('flower_pot', {'': v('flower_pot')})
-item('flower_pot', flat='minecraft:item/flower_pot')
+item('flower_pot', flat=f'{ID}:item/flower_pot')
 # ---- bed: the head end is north
 W = 'minecraft:block/white_wool'
 model('bed_head', [el((0, 0, 0), (16, 14, 2)), el((0, 2, 2), (16, 5, 16)), el((.5, 5, 2), (15.5, 8.5, 9), '#w'),
@@ -253,6 +254,10 @@ state('tile', {'facing=up': v('tile'), 'facing=down': v('tile', x=180), **{f'fac
 item('tile', flat=f'{ID}:item/tile')
 for n in ('hammer', 'chisel', 'stencil'):
     item(n, flat=f'{ID}:item/{n}', hand='handheld')
+item('guide', flat=f'{ID}:item/guide')
+# tall or wide pieces would stick out of their box in the inventory
+for n, size, move in (('crane', 0.4, (-3.6, 3.8, 0)), ('dock_ladder', 0.5, (3, -4, 0)), ('fountain', 0.5, (0, -1.5, 0))):
+    put(f'{A}/models/item/{n}.json', {'parent': T('shape'), 'display': {'gui': {'rotation': [30, 225, 0], 'translation': list(move), 'scale': [size] * 3}}})
 # the hammer is drawn upright, other tools slanted, so it is turned less in the hand
 put(f'{A}/models/item/hammer.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{ID}:item/hammer'}, 'display': {
     'thirdperson_righthand': {'rotation': [0, -90, 10], 'translation': [0, 3, 0.5], 'scale': [0.85] * 3}, 'thirdperson_lefthand': {'rotation': [0, 90, -10], 'translation': [0, 3, 0.5], 'scale': [0.85] * 3},
@@ -271,10 +276,10 @@ subprocess.run([sys.executable, f'{HERE}/art.py', f'{A}/textures'], check=True)
 NAMES = {n: n.replace('_', ' ').title() for n in (
     'block', 'slope', 'inner_corner_slope', 'outer_corner_slope', 'ridge', 'ridge_junction', 'flat_slope', 'steep_slope', 'half_slope', 'stairs', 'slab', 'adjustable_block',
     'gutter', 'trim', 'pillar', 'arch', 'round_wall', 'wall', 'pane', 'chain', 'fence', 'fence_gate', 'door', 'trapdoor', 'garage_door', 'castle_gate', 'portcullis', 'sliding_gate', 'window',
-    'bench', 'lantern', 'hanging_light', 'corner_light', 'light_panel', 'light_block', 'street_light', 'bright_street_light', 'brightest_street_light', 'street_light_arm', 'scaffold', 'ladder', 'sign', 'hanging_sign', 'chair', 'table', 'shelf', 'bookshelf', 'cabinet', 'carpet', 'button', 'lever', 'pressure_plate', 'daylight_sensor', 'torch', 'flower_pot', 'bed', 'safe', 'tile')}
+    'bench', 'lantern', 'hanging_light', 'corner_light', 'light_panel', 'light_block', 'street_light', 'bright_street_light', 'brightest_street_light', 'street_light_arm', 'bridge', 'bridge_steps', 'bridge_roof', 'bridge_support', 'drawbridge', 'railing', 'boat_landing', 'dock_ladder', 'mooring_post', 'bridge_chain', 'winch', 'crane', 'crate', 'fishing_net', 'buoy', 'water_wheel', 'windmill_sails', 'flag_pole', 'flag', 'banner', 'fountain', 'park_bench', 'planter', 'hedge', 'garden_arch', 'awning', 'market_counter', 'display_stand', 'goods_barrel', 'clock', 'bell', 'scaffold', 'ladder', 'sign', 'hanging_sign', 'chair', 'table', 'shelf', 'bookshelf', 'cabinet', 'carpet', 'button', 'lever', 'pressure_plate', 'daylight_sensor', 'torch', 'flower_pot', 'bed', 'safe', 'tile')}
 M = f'message.{ID}.'
 WHO = ('everything', 'players', 'monsters', 'animals')
-put(f'{A}/lang/en_us.json', {'itemGroup.framewright': 'Framewright', **{f'block.{ID}.{k}': f'Framewright {n}' for k, n in NAMES.items()},
+put(f'{A}/lang/en_us.json', {'itemGroup.framewright': 'Framewright', f'block.{ID}.light_source': 'Framewright Light', **{f'block.{ID}.{k}': f'Framewright {n}' for k, n in NAMES.items()},
     f'item.{ID}.hammer': 'Framewright Hammer', f'item.{ID}.chisel': 'Framewright Chisel', f'item.{ID}.stencil': 'Framewright Stencil',
     f'item.{ID}.hammer.use': 'Use: change shape, style or direction', f'item.{ID}.hammer.sneak': 'Sneak and use: take off the last thing added',
     f'item.{ID}.chisel.use': 'Use: next design', f'item.{ID}.chisel.sneak': 'Sneak and use: previous design',
@@ -286,7 +291,50 @@ put(f'{A}/lang/en_us.json', {'itemGroup.framewright': 'Framewright', **{f'block.
     M + 'light_on': 'Light: always on', M + 'light_night': 'Light: on at night', M + 'light_redstone': 'Light: on with a redstone signal',
     f'item.{ID}.street_light.further': 'Lights %s blocks further. Only the top piece has to be this kind', f'item.{ID}.light.dye': 'Dye it to colour the bulb', f'item.{ID}.light.tip': 'Empty hand: always on, at night, or with redstone', f'item.{ID}.hanging_light.tip': 'Use more on it to make the cord longer', f'item.{ID}.street_light.tip': 'Stack to any height, and add arms at the sides',
     f'item.{ID}.street_light.side': 'Use on the side of a block: hangs there. Sneak on the ground: stands at the edge', f'item.{ID}.street_light.looks': 'Hammer: 8 looks, from medieval to modern',
+    **{f'block.{ID}.{n}.tip{i}': t for n, l in {
+        'bridge': ['On the ground at the edge of a gap: starts over the gap', 'On water: lies on the water', 'On a bridge: goes on where you look, also sideways', 'Hammer: other look for the whole bridge. Railings come by themselves'],
+        'bridge_steps': ['On a bridge or the edge of a gap: goes up where you look', 'Sneaking: goes down', 'On steps, looking to the side: makes them wider'],
+        'bridge_roof': ['On a bridge or its steps: covers it, piece by piece where you look', 'Lamps can hang from it'],
+        'bridge_support': ['On a bridge: legs down to the ground or river bed', 'Sneaking: only one piece, a strut from the bank or below the bridge'],
+        'drawbridge': ['On the ground at the edge of a gap: starts over the gap, with its hinge there', 'On itself: longer, or wider when you look to the side', 'Empty hand: folds up and down. It needs free space above the hinge', 'Redstone at the hinge: comes down with a signal, goes up without'],
+        'railing': ['On the ground: stands at the edge you click. Up to four edges in one block', 'On a railing: goes on, also up and down stairs', 'Hammer: planks, rope, stone or modern'],
+        'boat_landing': ['On water, or on a bridge: goes on where you look', 'No railings, so you can get in and out of a boat', 'Empty hand: brings the nearest empty boat to you'],
+        'dock_ladder': ['On a bridge or bank: hangs at the edge you look at, down into the water', 'Sneaking: only one piece'],
+        'mooring_post': ['Stands in the middle or at the edge you click', 'On itself: a pile for deep water. Hammer: 4 looks'],
+        'bridge_chain': ['On the wall above or beside a drawbridge: holds its end, wherever it is', 'Up to 3 blocks to the side, and 20 above it', 'Hammer: chain or rope'],
+        'winch': ['Opens and closes the nearest drawbridge and portcullis', 'Reaches 12 blocks. Also works with redstone', 'Hammer: rope, chain or wheel'],
+        'crane': ['On itself: makes it taller', 'Empty hand: turns the arm', 'Sneaking with an empty hand: lets the rope down', 'Hammer: hook, crate, net or barrel'],
+        'crate': ['Holds as much as a chest', 'Hammer: closed, open or with ropes'],
+        'fishing_net': ['On a wall: hangs there. On the ground: stands between posts', 'On a net: goes on at the edge you click', 'Hammer: with floats, in folds or plain'],
+        'water_wheel': ['On a wall: turns when water touches it. 4 sizes, 3 to 9 blocks wide', 'Empty hand: stops it. Sneaking with an empty hand: other size', 'Hammer: paddles, buckets or iron rims'],
+        'windmill_sails': ['On a wall: 4 sizes, 6 to 13 blocks wide. Dye colours the cloth', 'Empty hand: stops them. Sneaking with an empty hand: other size', 'Hammer: lattice, boards or three-cornered cloth'],
+        'flag_pole': ['On itself: makes it taller'],
+        'flag': ['On a flag pole: goes on at the top. Takes any block or dye', 'Empty hand: turns it. Sneaking with an empty hand: other size', 'Hammer: square, pointed or with two tails. Chisel: 16 pictures'],
+        'banner': ['On a wall, below a ceiling or on the ground. Takes any block or dye', 'Empty hand: other length', 'Hammer: straight, pointed or with two tails. Chisel: 16 pictures'],
+        'fountain': ['Beside each other: one basin of any size', 'Hammer: only water, a jet, a bowl or two bowls. A redstone signal turns it off'],
+        'park_bench': ['Beside each other: one long bench. Empty hand: sit down', 'Hammer: iron, wood, without a back or stone'],
+        'planter': ['Use a plant on it. Beside each other: one flower bed', 'Hammer: box, low edge or on feet'],
+        'hedge': ['Joins other hedges. Takes the look of any block', 'Hammer: high, low, ball or cone'],
+        'garden_arch': ['On an arch: goes on at the top. Three high is enough to walk through', 'Sneaking: beside it, wider, or behind it, for a tunnel', 'Hammer: bare, with leaves or with roses'],
+        'awning': ['On a wall: cloth that slopes down. Takes any block or dye', 'On an awning: wider at its ends, one block deeper in the middle', 'Hammer: stripes or one colour, wavy or straight edge'],
+        'market_counter': ['Use things on it to lay out up to four. Beside each other: one long counter', 'Hammer: boards, cloth or a tray'],
+        'display_stand': ['Shows one thing that turns slowly', 'Hammer: pillar, glass case or cushion'],
+        'goods_barrel': ['Holds as much as a chest, and shows what it has most of', 'Hammer: upright, on its side or with a wide opening'],
+        'clock': ['On a wall: shows the time of the day. 1, 3 or 5 blocks wide', 'Empty hand: tells the time. Sneaking with an empty hand: other size', 'Hammer: all hours, four hours or only a ring. Dye colours the face'],
+        'bell': ['Below a block: hangs there. On the ground: stands between posts', 'Empty hand or redstone: rings. Sneaking with an empty hand: other size', 'Hammer: rings at morning and evening, every hour, or only by hand']}.items() for i, t in enumerate(l)},
+    **{M + f'railing{i}': f'Railing: {w}' for i, w in enumerate(('planks', 'rope', 'stone', 'modern'))}, **{M + f'drawbridge{i}': f'Drawbridge: {w}' for i, w in enumerate(('planks', 'long planks', 'iron rim', 'grating'))},
+    M + 'mill_on': 'Turns', M + 'mill_off': 'Stopped', **{M + f'size{i}': f'Size {i + 1} of 4' for i in range(4)},
+    M + 'time': 'It is %s', M + 'bell0': 'Rings in the morning and in the evening', M + 'bell1': 'Strikes every hour', M + 'bell2': 'Rings only by hand or redstone',
+    f'gui.{ID}.picture': 'Choose a picture', f'gui.{ID}.picture.colour': 'Colour', f'gui.{ID}.picture.hint': 'Sneak and use the chisel for patterns', f'gui.{ID}.picture.none': 'No picture',
+    **{f'gui.{ID}.picture.{k}': n for k, n in {'lion': 'Lion', 'crown': 'Crown', 'anchor': 'Anchor', 'pickaxes': 'Pickaxes', 'wheat': 'Wheat', 'swords': 'Swords', 'tree': 'Tree', 'tower': 'Tower',
+        'ship': 'Ship', 'fish': 'Fish', 'star': 'Star', 'sun': 'Sun', 'moon': 'Moon', 'rose': 'Rose', 'heart': 'Heart', 'skull': 'Skull'}.items()},
+    M + 'winch_none': 'No drawbridge or portcullis within 12 blocks', M + 'winch_not_yours': 'You may not use the gate here',
+    f'item.{ID}.guide': 'Framewright Guide', f'item.{ID}.guide.tip': 'Explains every block', f'item.{ID}.buoy.tip': 'On water: lies on the water. Hammer: 3 looks',
+    M + 'drawbridge_room': 'The drawbridge has no room to move', M + 'no_boat': 'No empty boat near here', M + 'no_berth': 'There is no free water beside this landing',
+    **{M + f'bridge{i}': f'Bridge: {w}' for i, w in enumerate([a + b for b in ('', ', no railings') for a in ('planks', 'rope', 'stone', 'modern')])},
     **{M + f'look{i}': f'Look: {w}' for i, w in enumerate(('classic lantern', 'slim modern', 'globe', 'candle lantern', 'fire basket', 'paper lantern', 'flat modern', 'ring of light'))},
+    **{M + f'lantern{i}': f'Look: {w}' for i, w in enumerate(('lantern', 'big lantern', 'globe', 'lampshade', 'candle lantern', 'fire basket', 'paper lantern', 'modern'))},
+    **{M + f'hanging{i}': f'Look: {w}' for i, w in enumerate(('lampshade', 'lantern', 'globe', 'chandelier', 'candle lantern', 'fire basket', 'paper lantern', 'ring of light'))},
     M + 'covered': 'Covered with %s', M + 'normal': 'Normal redstone signal', M + 'inverted': 'Inverted redstone signal',
     **{M + f'trigger{i}': f'Pressed by {w}' for i, w in enumerate(WHO)}, **{M + f'trigger{i}_inverted': f'Pressed by {w}, inverted signal' for i, w in enumerate(WHO)},
     M + 'lock': 'Safe locked. Only you can open it', M + 'unlock': 'Safe unlocked. Anyone can open it', M + 'locked': 'This safe is locked',
@@ -307,13 +355,15 @@ shaped('hammer', 1, ['XX ', ' YX', ' Y '], X=I, Y=B)
 shaped('chisel', 1, ['X', 'Y'], X=I, Y=B)
 shaped('stencil', 1, ['XP', 'B '], X=I, P={'item': 'minecraft:paper'}, B=B)
 shaped('bench', 1, ['BBB', 'PIP', 'P P'], B=B, I=I, P={'tag': 'minecraft:planks'})
-TABS = {'basics': 'Building blocks', 'roofs': 'Slopes and roofs', 'walls': 'Walls and windows', 'doors': 'Doors and gates', 'lights': 'Lights', 'furniture': 'Furniture and more'}
+put(f'{D}/recipes/guide.json', {'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'ingredients': [{'item': 'minecraft:book'}, B], 'result': {'item': f'{ID}:guide'}})
+TABS = {'basics': 'Building blocks', 'roofs': 'Slopes and roofs', 'walls': 'Walls, flags and mills', 'doors': 'Doors and gates', 'bridges': 'Bridges and docks', 'park': 'Parks, markets and clocks', 'lights': 'Lights', 'furniture': 'Furniture and more'}
 # what may be used, and what a colonist asks for
 STUFF = {'glass': ('#forge:glass', 'minecraft:glass'), 'nugget': ('#forge:nuggets/iron', 'minecraft:iron_nugget'), 'iron': ('#forge:ingots/iron', 'minecraft:iron_ingot'),
          'glow': ('#forge:dusts/glowstone', 'minecraft:glowstone_dust'), 'glowstone': ('minecraft:glowstone', 'minecraft:glowstone'), 'coal': ('#minecraft:coals', 'minecraft:coal'),
          'wool': ('#minecraft:wool', 'minecraft:white_wool'), 'string': ('#forge:string', 'minecraft:string'), 'torch': ('minecraft:torch',) * 2, 'book': ('minecraft:book',) * 2,
          'chest': ('#forge:chests/wooden', 'minecraft:chest'), 'iron_block': ('#forge:storage_blocks/iron', 'minecraft:iron_block'), 'redstone': ('#forge:dusts/redstone', 'minecraft:redstone'),
-         'lapis': ('#forge:gems/lapis', 'minecraft:lapis_lazuli'), 'terracotta': ('minecraft:terracotta',) * 2, 'frame': (f'{ID}:block',) * 2,
+         'lapis': ('#forge:gems/lapis', 'minecraft:lapis_lazuli'), 'dirt': ('minecraft:dirt',) * 2, 'leaves': ('#minecraft:leaves', 'minecraft:oak_leaves'), 'gold': ('#forge:ingots/gold', 'minecraft:gold_ingot'),
+         'clock': ('minecraft:clock',) * 2, 'barrel': ('#forge:barrels/wooden', 'minecraft:barrel'), 'terracotta': ('minecraft:terracotta',) * 2, 'frame': (f'{ID}:block',) * 2,
          'street': (f'{ID}:street_light',) * 2, 'bright': (f'{ID}:bright_street_light',) * 2}
 ORDER = []
 
@@ -348,12 +398,43 @@ bench('walls', 'fence_gate', 1, 2)
 bench('walls', 'pane', 4, 1)
 bench('walls', 'chain', 6, 1, nugget=2)
 bench('walls', 'window', 8, 8, glass=1)
+bench('walls', 'flag_pole', 4, 1)
+bench('walls', 'flag', 2, 1, wool=1)
+bench('walls', 'banner', 2, 1, wool=1)
+bench('walls', 'water_wheel', 1, 8, iron=2)
+bench('walls', 'windmill_sails', 1, 8, iron=2, wool=4)
 bench('doors', 'door', 1, 2)
 bench('doors', 'trapdoor', 1, 2)
 bench('doors', 'garage_door', 1, 1)
 bench('doors', 'castle_gate', 8, 8, iron=2)
 bench('doors', 'portcullis', 8, 5, iron=4)
 bench('doors', 'sliding_gate', 8, 6, iron=3)
+bench('bridges', 'bridge', 4, 3, string=1)
+bench('bridges', 'bridge_steps', 4, 3, string=1)
+bench('bridges', 'bridge_roof', 4, 2, string=1)
+bench('bridges', 'bridge_support', 6, 2, string=1)
+bench('bridges', 'drawbridge', 4, 3, iron=2)
+bench('bridges', 'railing', 8, 2, string=1)
+bench('bridges', 'boat_landing', 4, 3, string=2)
+bench('bridges', 'dock_ladder', 3, 1)
+bench('bridges', 'mooring_post', 2, 1, string=1)
+bench('bridges', 'bridge_chain', 2, 1, iron=1)
+bench('bridges', 'winch', 1, 3, iron=2, string=2)
+bench('bridges', 'crane', 2, 3, iron=1, string=1)
+bench('bridges', 'crate', 1, 4, chest=1)
+bench('bridges', 'fishing_net', 4, 1, string=4)
+bench('bridges', 'buoy', 2, 2, iron=1, glass=1, glow=1)
+bench('park', 'fountain', 4, 4, iron=1)
+bench('park', 'park_bench', 2, 3, iron=1)
+bench('park', 'planter', 2, 2, dirt=1)
+bench('park', 'hedge', 4, 1, leaves=2)
+bench('park', 'garden_arch', 3, 2, leaves=1)
+bench('park', 'awning', 4, 1, wool=2, iron=1)
+bench('park', 'market_counter', 1, 3)
+bench('park', 'display_stand', 1, 2, glass=1)
+bench('park', 'goods_barrel', 1, 2, barrel=1)
+bench('park', 'clock', 1, 4, clock=1, iron=1)
+bench('park', 'bell', 1, 2, gold=3, iron=1)
 bench('lights', 'lantern', 4, 2, nugget=4, glass=2, torch=1)
 bench('lights', 'hanging_light', 4, 1, nugget=3, glass=1, glow=1)
 bench('lights', 'corner_light', 6, 2, glass=2, glow=1)
@@ -384,6 +465,11 @@ put(f'{D}/crafterrecipes/sawmill/block.json', {'type': 'recipe', 'crafter': 'saw
     'result': f'{ID}:block', 'count': 5, 'intermediate': 'minecraft:air'})
 lang = json.load(open(f'{A}/lang/en_us.json', encoding='utf-8'))
 put(f'{A}/lang/en_us.json', {**lang, **{f'gui.{ID}.tab.{k}': n for k, n in TABS.items()}, f'gui.{ID}.tab.other': 'Other', f'gui.{ID}.make': 'Make %s', f'gui.{ID}.search': 'Search', f'gui.{ID}.sign.front': 'Front of the sign', f'gui.{ID}.sign.back': 'Back of the sign', f'gui.{ID}.sign.line': 'Line %s', f'gui.{ID}.shift': 'Shift-click: make a stack'})
+# ---- the guide book has a page for every block
+assert set(TEXTS) == set(NAMES) - {'block'} | {'hammer', 'chisel', 'stencil'}, set(TEXTS) ^ set(NAMES)
+lang = json.load(open(f'{A}/lang/en_us.json', encoding='utf-8'))
+put(f'{A}/lang/en_us.json', {**lang, **{f'guide.{ID}.{k}': t for k, t in TEXTS.items()}, **{f'guide.{ID}.{k}': t for k, (_, t) in START.items()}, **{f'guide.{ID}.{k}.title': n for k, (n, _) in START.items()},
+    f'gui.{ID}.tab.start': 'First steps and tools', f'gui.{ID}.costs': 'Makes %s, from:', f'gui.{ID}.nothing': 'Nothing found', f'gui.{ID}.explain': 'Explain this block'})
 SLOPES = ['slope', 'inner_corner_slope', 'outer_corner_slope', 'ridge', 'ridge_junction', 'flat_slope', 'steep_slope', 'half_slope']
 # ---- tags
 
@@ -397,11 +483,13 @@ def tag(name, *values, kinds=('blocks', 'items')):
 put(f'{D}/tags/blocks/cannot_cover.json', {'replace': False, 'values': []})
 tag(f'{ID}:slopes', *SLOPES)
 tag('minecraft:mineable/axe', *NAMES, kinds=('blocks',))
-tag('minecraft:climbable', 'ladder', 'scaffold', kinds=('blocks',))
+tag('minecraft:climbable', 'ladder', 'dock_ladder', 'scaffold', kinds=('blocks',))
 # walls join what has this tag, and put a post under what has the other
 tag('minecraft:walls', 'wall', 'street_light', 'bright_street_light', 'brightest_street_light', kinds=('blocks',))
 tag('minecraft:walls', 'wall', kinds=('items',))
-tag('minecraft:wall_post_override', 'street_light', 'bright_street_light', 'brightest_street_light', 'lantern', kinds=('blocks',))
+tag('minecraft:wall_post_override', 'flag_pole', 'flag', 'street_light', 'bright_street_light', 'brightest_street_light', 'lantern', kinds=('blocks',))
+tag('forge:barrels/wooden', 'goods_barrel')
+tag('minecraft:mineable/hoe', 'hedge', kinds=('blocks',))
 tag('minecraft:enchantment_power_provider', 'bookshelf', kinds=('blocks',))
 tag('forge:bookshelves', 'bookshelf')
 for n, b in (('slabs', 'slab'), ('wooden_slabs', 'slab'), ('stairs', 'stairs'), ('wooden_stairs', 'stairs'), ('fences', 'fence'), ('wooden_fences', 'fence'), ('fence_gates', 'fence_gate'), ('doors', 'door'),

@@ -1,0 +1,29 @@
+{
+ "type": "framewright:bench",
+ "group": "park",
+ "order": 561,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:clock"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "forge:ingots/iron"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "framewright:clock",
+  "count": 1
+ }
+}

@@ -158,9 +158,15 @@ public final class Cover {
                     return done;
                 }
             }
+            if (block instanceof Flags.Pictured && !player.isShiftKeyDown()) {
+                if (level.isClientSide) {
+                    net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> com.framewright.client.PictureScreen.open(entity));
+                }
+                return InteractionResult.sidedSuccess(level.isClientSide);
+            }
             if (!level.isClientSide) {
                 int count = block.designs() + 1;
-                entity.setDesign(Math.floorMod(entity.look().design() + (player.isShiftKeyDown() ? -1 : 1), count));
+                entity.setDesign(Math.floorMod(entity.look().design() + (player.isShiftKeyDown() && !(block instanceof Flags.Pictured) ? -1 : 1), count));
                 finish(block, state, level, pos, entity);
                 wear(held, player, hand);
                 sound(level, pos, SoundType.WOOD);
@@ -314,7 +320,10 @@ public final class Cover {
         } else if (look.side(way).cover() != null) {
             back = entity.sideItem(way).copy();
             entity.setSide(way, null, ItemStack.EMPTY);
-        } else if (look.insert() != null && block instanceof Panels.Window) {
+        } else if (look.picture() > 0) {
+            back = ItemStack.EMPTY;
+            entity.setPicture(0, 15);
+        } else if (look.insert() != null && (block instanceof Panels.Window || block instanceof Park.Planter)) {
             back = entity.insertItem().copy();
             entity.setInsert(null, ItemStack.EMPTY);
         } else if (look.overlay() > 0) {

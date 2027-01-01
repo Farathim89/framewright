@@ -1,0 +1,21 @@
+{
+ "type": "recipe",
+ "crafter": "sawmill_crafting",
+ "inputs": [
+  {
+   "item": "framewright:block",
+   "count": 1
+  },
+  {
+   "item": "minecraft:white_wool",
+   "count": 2
+  },
+  {
+   "item": "minecraft:iron_ingot",
+   "count": 1
+  }
+ ],
+ "result": "framewright:awning",
+ "count": 4,
+ "intermediate": "minecraft:air"
+}

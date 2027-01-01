@@ -1,0 +1,29 @@
+{
+ "type": "framewright:bench",
+ "group": "walls",
+ "order": 230,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 8
+  },
+  {
+   "ingredient": {
+    "tag": "forge:ingots/iron"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "tag": "minecraft:wool"
+   },
+   "count": 4
+  }
+ ],
+ "result": {
+  "item": "framewright:windmill_sails",
+  "count": 1
+ }
+}

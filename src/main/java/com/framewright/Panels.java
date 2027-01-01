@@ -156,6 +156,13 @@ public final class Panels {
             }
         }
 
+        /** For a winch: with nothing to say about redstone. */
+        void open(Level level, BlockPos pos, BlockState state, boolean open) {
+            if (open != state.getValue(OPEN)) {
+                set(level, pos, state, open, state.getValue(POWERED), null);
+            }
+        }
+
         InteractionResult toggle(BlockState state, Level level, BlockPos pos, Player player) {
             if (!level.isClientSide) {
                 Vec3 from = player.position().subtract(Vec3.atCenterOf(pos));

@@ -1,0 +1,23 @@
+{
+ "type": "framewright:bench",
+ "group": "park",
+ "order": 552,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "tag": "forge:ingots/iron"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "framewright:fountain",
+  "count": 4
+ }
+}

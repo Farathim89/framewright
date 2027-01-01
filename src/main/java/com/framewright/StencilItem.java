@@ -48,10 +48,25 @@ public class StencilItem extends ToolItem {
         if (!block.takesCover()) {
             wanted.clearCovers();
         }
-        boolean glow = state.hasProperty(Cover.GLOW) && look.getBoolean("glow");
+        ItemStack missing = paint(block, state, level, pos, player, entity, wanted, look.getBoolean("glow"));
+        if (missing == null) {
+            return InteractionResult.CONSUME;
+        }
+        if (!missing.isEmpty()) {
+            player.displayClientMessage(Component.translatable("message.framewright.missing", missing.getHoverName()), true);
+            return InteractionResult.CONSUME;
+        }
+        Cover.wear(held, player, hand);
+        Cover.sound(level, pos, entity.cover() == null ? SoundType.WOOD : entity.cover().getSoundType());
+        return InteractionResult.CONSUME;
+    }
+
+    /** Gives a block a look for what it costs. Returns null if it has it already, or what the player lacks, or nothing if it is done. */
+    static ItemStack paint(Coverable block, BlockState state, Level level, BlockPos pos, Player player, CoverEntity entity, CoverEntity wanted, boolean glowing) {
+        boolean glow = state.hasProperty(Cover.GLOW) && glowing;
         BlockState next = state.hasProperty(Cover.GLOW) ? state.setValue(Cover.GLOW, glow) : state;
         if (next == state && wanted.sameLook(entity)) {
-            return InteractionResult.CONSUME;
+            return null;
         }
         // what is on the block already counts towards the price
         List<ItemStack> back = Cover.looks(state, entity);
@@ -67,8 +82,7 @@ public class StencilItem extends ToolItem {
                 ItemStack from = find(player, need);
                 if (from == null) {
                     paid.forEach(s -> Cover.giveBack(level, player, s));
-                    player.displayClientMessage(Component.translatable("message.framewright.missing", need.getHoverName()), true);
-                    return InteractionResult.CONSUME;
+                    return need;
                 }
                 paid.add(from.split(1));
             }
@@ -79,9 +93,7 @@ public class StencilItem extends ToolItem {
             Cover.glow(block, level, pos, glow);
         }
         Cover.finish(block, level.getBlockState(pos), level, pos, entity);
-        Cover.wear(held, player, hand);
-        Cover.sound(level, pos, entity.cover() == null ? SoundType.WOOD : entity.cover().getSoundType());
-        return InteractionResult.CONSUME;
+        return ItemStack.EMPTY;
     }
 
     private static boolean take(ItemStack stack) {

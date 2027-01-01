@@ -1,0 +1,23 @@
+{
+ "type": "framewright:bench",
+ "group": "park",
+ "order": 554,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:dirt"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "framewright:planter",
+  "count": 2
+ }
+}

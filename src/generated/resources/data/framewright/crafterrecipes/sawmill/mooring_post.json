@@ -1,0 +1,17 @@
+{
+ "type": "recipe",
+ "crafter": "sawmill_crafting",
+ "inputs": [
+  {
+   "item": "framewright:block",
+   "count": 1
+  },
+  {
+   "item": "minecraft:string",
+   "count": 1
+  }
+ ],
+ "result": "framewright:mooring_post",
+ "count": 2,
+ "intermediate": "minecraft:air"
+}

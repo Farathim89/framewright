@@ -1,0 +1,23 @@
+{
+ "type": "framewright:bench",
+ "group": "bridges",
+ "order": 443,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 3
+  },
+  {
+   "ingredient": {
+    "tag": "forge:string"
+   },
+   "count": 2
+  }
+ ],
+ "result": {
+  "item": "framewright:boat_landing",
+  "count": 4
+ }
+}

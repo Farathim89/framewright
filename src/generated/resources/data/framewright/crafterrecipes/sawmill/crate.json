@@ -1,0 +1,17 @@
+{
+ "type": "recipe",
+ "crafter": "sawmill_crafting",
+ "inputs": [
+  {
+   "item": "framewright:block",
+   "count": 4
+  },
+  {
+   "item": "minecraft:chest",
+   "count": 1
+  }
+ ],
+ "result": "framewright:crate",
+ "count": 1,
+ "intermediate": "minecraft:air"
+}

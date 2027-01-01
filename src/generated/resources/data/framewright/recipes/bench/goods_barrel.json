@@ -1,0 +1,23 @@
+{
+ "type": "framewright:bench",
+ "group": "park",
+ "order": 560,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "tag": "forge:barrels/wooden"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "framewright:goods_barrel",
+  "count": 1
+ }
+}

@@ -179,7 +179,7 @@ public final class Furniture {
     }
 
     /** Furniture that holds items. */
-    private abstract static class Store extends Basic.Turned {
+    public abstract static class Store extends Basic.Turned {
         public static final IntegerProperty STYLE = IntegerProperty.create("style", 0, 2);
 
         Store(Properties p) {
@@ -193,7 +193,12 @@ public final class Furniture {
             builder.add(STYLE);
         }
 
-        abstract int size();
+        public abstract int size();
+
+        /** Whether everyone can see and take every single thing. */
+        public boolean shows() {
+            return false;
+        }
 
         @Override
         public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
@@ -232,8 +237,18 @@ public final class Furniture {
         }
 
         @Override
-        int size() {
+        public int size() {
             return 6;
+        }
+
+        @Override
+        public boolean shows() {
+            return true;
+        }
+
+        /** The place that was clicked. */
+        public int which(BlockState state, BlockPos pos, Vec3 hit) {
+            return slot(state, pos, hit);
         }
 
         /** Boards on a back, a bookcase, or boards on brackets. */
@@ -271,7 +286,7 @@ public final class Furniture {
                 return InteractionResult.PASS;
             }
             ItemStack held = player.getItemInHand(hand);
-            int slot = slot(state, pos, hit.getLocation());
+            int slot = which(state, pos, hit.getLocation());
             ItemStack there = store.items().getItem(slot);
             if (there.isEmpty() ? held.isEmpty() : !held.isEmpty() || hand != InteractionHand.MAIN_HAND) {
                 return InteractionResult.PASS;
@@ -299,7 +314,7 @@ public final class Furniture {
         }
 
         @Override
-        int size() {
+        public int size() {
             return 27;
         }
 

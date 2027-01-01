@@ -26,7 +26,7 @@ public class BenchScreen extends AbstractContainerScreen<BenchMenu> {
     private static final int CELL = 24;
     private static final int GRID_X = 8;
     private static final int GRID_Y = 48;
-    private static final int TAB = 26;
+    private static final int TAB = 20;
     private static final int TAB_Y = 20;
     private static final int SIDE_X = 138;
     private static final int BACK = 0xFF16130F;
@@ -74,6 +74,8 @@ public class BenchScreen extends AbstractContainerScreen<BenchMenu> {
         search.setResponder(text -> scroll = 0);
         addRenderableWidget(search);
         one = addRenderableWidget(Button.builder(Component.empty(), b -> make(false)).bounds(leftPos + SIDE_X, topPos + 114, 49, 18).build());
+        addRenderableWidget(Button.builder(Component.literal("?"), b -> GuideScreen.open(this, chosen() == null ? null : chosen().result())).bounds(leftPos + 5, topPos + 3, 15, 15)
+            .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("gui.framewright.explain"))).build());
         many = addRenderableWidget(Button.builder(Component.empty(), b -> make(true)).bounds(leftPos + SIDE_X + 53, topPos + 114, 49, 18).build());
         refresh();
     }
@@ -111,7 +113,7 @@ public class BenchScreen extends AbstractContainerScreen<BenchMenu> {
         BenchRecipe recipe = chosen();
         int times = recipe == null ? 0 : recipe.times(inventory);
         int count = recipe == null ? 0 : recipe.result().getCount();
-        int most = recipe == null ? 0 : Math.max(1, Math.min(times, recipe.stack()));
+        int most = recipe == null ? 0 : times > 1 ? Math.min(times, recipe.stack()) : recipe.stack();
         one.setMessage(Component.translatable("gui.framewright.make", count));
         many.setMessage(Component.translatable("gui.framewright.make", count * most));
         one.active = times > 0;
@@ -208,7 +210,7 @@ public class BenchScreen extends AbstractContainerScreen<BenchMenu> {
         for (int i = 0; i < tabs.size(); i++) {
             boolean on = tabs.get(i).equals(tab) && searched().isEmpty();
             frame(g, x + GRID_X + i * TAB, y + TAB_Y, TAB - 2, 24, on ? GOLD : tabAt(mouseX, mouseY) == i ? WHITE : LINE, on ? 0xFF4A3E22 : WELL);
-            g.renderFakeItem(icon(tabs.get(i)).copyWithCount(1), x + GRID_X + i * TAB + 4, y + TAB_Y + 4);
+            g.renderFakeItem(icon(tabs.get(i)).copyWithCount(1), x + GRID_X + i * TAB + 1, y + TAB_Y + 4);
         }
         List<BenchRecipe> list = shown();
         BenchRecipe now = chosen();
@@ -265,6 +267,9 @@ public class BenchScreen extends AbstractContainerScreen<BenchMenu> {
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         // in the middle, as other mods put buttons in the corner of the screen
         Component text = title.copy().append(": ").append(Component.translatable(searched().isEmpty() ? "gui.framewright.tab." + tab : "gui.framewright.search"));
+        if (font.width(text) > imageWidth - 48) { // would run into the "?" button
+            text = text.getSiblings().get(1);
+        }
         g.drawString(font, text, (imageWidth - font.width(text)) / 2, 7, GOLD, false);
     }
 

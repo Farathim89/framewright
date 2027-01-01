@@ -1108,7 +1108,7 @@ public final class Blocks extends net.minecraft.world.level.block.Blocks {
             return POT;
         }
 
-        private InteractionResult plant(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand) {
+        static InteractionResult plant(Level level, BlockPos pos, Player player, InteractionHand hand) {
             CoverEntity entity = Cover.at(level, pos);
             ItemStack held = player.getItemInHand(hand);
             if (entity == null || !player.mayBuild()) {
@@ -1148,7 +1148,7 @@ public final class Blocks extends net.minecraft.world.level.block.Blocks {
         @Override
         public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
             InteractionResult done = Cover.use(state, level, pos, player, hand, hit);
-            return done != InteractionResult.PASS ? done : plant(state, level, pos, player, hand);
+            return done != InteractionResult.PASS ? done : plant(level, pos, player, hand);
         }
 
         @Override

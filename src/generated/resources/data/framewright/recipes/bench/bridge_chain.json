@@ -1,0 +1,23 @@
+{
+ "type": "framewright:bench",
+ "group": "bridges",
+ "order": 446,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "forge:ingots/iron"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "framewright:bridge_chain",
+  "count": 2
+ }
+}

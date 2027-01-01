@@ -1,0 +1,17 @@
+{
+ "type": "recipe",
+ "crafter": "sawmill_crafting",
+ "inputs": [
+  {
+   "item": "framewright:block",
+   "count": 1
+  },
+  {
+   "item": "minecraft:string",
+   "count": 4
+  }
+ ],
+ "result": "framewright:fishing_net",
+ "count": 4,
+ "intermediate": "minecraft:air"
+}

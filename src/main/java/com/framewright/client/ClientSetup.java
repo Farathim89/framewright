@@ -70,6 +70,9 @@ public final class ClientSetup {
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(Framewright.STORE_ENTITY.get(), ShelfRenderer::new);
         event.registerBlockEntityRenderer(Framewright.SIGN_ENTITY.get(), SignRenderer::new);
+        event.registerBlockEntityRenderer(Framewright.CHAIN_ENTITY.get(), ChainRenderer::new);
+        event.registerBlockEntityRenderer(Framewright.MOVING_ENTITY.get(), MoveRenderer::new);
+        event.registerBlockEntityRenderer(Framewright.BELL_ENTITY.get(), MoveRenderer::new);
         event.registerEntityRenderer(Framewright.SEAT.get(), NoopRenderer::new);
     }
 
@@ -98,6 +101,9 @@ public final class ClientSetup {
             float[] by = DyeColor.byId(Math.max(0, look.dyeOn(null))).getTextureDiffuseColors();
             float most = Math.max(0.35F, Math.max(by[0], Math.max(by[1], by[2])));
             return multiply(rgb, new float[] {glow(by[0] / most), glow(by[1] / most), glow(by[2] / most)});
+        }
+        if (own == CoverModel.SEA) {
+            return net.minecraft.client.renderer.BiomeColors.getAverageWaterColor(level, pos);
         }
         if (own == CoverModel.GRASS) {
             rgb = net.minecraft.client.renderer.BiomeColors.getAverageGrassColor(level, pos);

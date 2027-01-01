@@ -1,15 +1,18 @@
 # Framewright
 
-Build the shape first, then give it any look. Framewright is a Minecraft 1.20.1 Forge mod with more than 50 kinds of wooden frame blocks. Use a full block on a frame and the frame takes over its look: stone, planks, bricks, or blocks from other mods.
+Build the shape first, then give it any look. Framewright is a Minecraft 1.20.1 Forge mod with more than 80 kinds of wooden frame blocks. Use a full block on a frame and the frame takes over its look: stone, planks, bricks, or blocks from other mods.
 
 - Slopes, roofs, stairs, arches, pillars, walls, fences and windows
 - Garage doors, castle gates, portcullises and sliding gates that join into one big piece
 - Lanterns, light panels and street lights in 8 looks, from medieval to modern
+- Bridges, drawbridges with chains and a winch, railings, docks and cranes
+- Flags and banners with pictures, windmill sails and water wheels
+- Fountains, hedges, market counters, clocks and bells
 - Signs, furniture, redstone parts and scaffolding
 - Hammer, chisel and stencil to change shapes, cut designs and copy looks
 - Made to work with Structurize, MineColonies, JEI and Jade. None of them are required
 
-Framewright is needed on both the server and the client.
+Framewright is needed on both the server and the client. It adds only blocks and tools, no ready-made buildings.
 
 ## Build it yourself
 
@@ -26,7 +29,7 @@ On Windows use `gradlew.bat build`. The mod is then in `build/libs`, as the jar 
 | Folder | What is in it |
 |---|---|
 | `src/main/java` | The code |
-| `src/main/resources` | The mod's details and the ready-made blueprints |
+| `src/main/resources` | The mod's details |
 | `src/generated/resources` | Models, blockstates, recipes, tags, names and textures, written by `tools/assets.py` |
 | `tools` | Python scripts that write those files and draw the textures |
 

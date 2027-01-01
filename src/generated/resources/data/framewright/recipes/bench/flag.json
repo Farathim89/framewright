@@ -1,0 +1,23 @@
+{
+ "type": "framewright:bench",
+ "group": "walls",
+ "order": 227,
+ "costs": [
+  {
+   "ingredient": {
+    "item": "framewright:block"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "minecraft:wool"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "framewright:flag",
+  "count": 2
+ }
+}

@@ -1,7 +1,7 @@
 {
  "type": "framewright:bench",
  "group": "doors",
- "order": 331,
+ "order": 336,
  "costs": [
   {
    "ingredient": {
